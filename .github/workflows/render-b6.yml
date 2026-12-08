@@ -3,7 +3,12 @@ name: Render B6 Video
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      story_topic:
+        description: "Bangla story topic (leave default for trial)"
+        required: false
+        default: "বাবার সিক্রেট মিশন - দুপুরের ঘুমে বাচ্চাকে শান্ত রাখার মজার গল্প"
 
 jobs:
   render:
@@ -12,25 +17,99 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js & Python
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
-      - name: Install Bangla fonts & Chromium deps
+      - name: Install Bangla fonts, Python OpenAI SDK & Chromium deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-core fonts-beng libnss3 libgbm1 libasound2t64
+          sudo apt-get install -y -qq fonts-noto-core fonts-beng libnss3 libgbm1 libasound2t64 python3-pip
           fc-cache -fv
+          pip install --break-system-packages openai requests
+
+      - name: Generate Bangla Script & Voiceover via Radium Cloud (hal-2.0) + ElevenLabs
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          RADIUM_API_KEY: ${{ secrets.RADIUM_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          STORY_TOPIC: ${{ github.event.inputs.story_topic }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, requests
+          from openai import OpenAI
+
+          client = OpenAI(
+              api_key=os.environ["RADIUM_API_KEY"],
+              base_url="https://api.radium.cloud/v1",
+          )
+
+          topic = os.environ.get("STORY_TOPIC", "বাবার সিক্রেট মিশন")
+          prompt = f"""Write a 1-minute (approx 850-950 characters) funny, warm Bangla story narration for an animated meme-story video.
+          Characters:
+          - Mukto: 27-year-old father who wears glasses, dramatic and funny, loves his family deeply.
+          - Rumky: His wife, warm and calm.
+          - Baby girl: Their cute 1.5-year-old daughter, playful and mischievous.
+          Topic: {topic}
+          Return ONLY valid JSON with two keys:
+          "narration": "full Bangla narration text for TTS",
+          "scenes": [
+            {{"durationSec": 10, "caption": "short Bangla subtitle", "mood": "funny/cute/dramatic"}}
+          ]
+          Make total durationSec equal 60."""
+
+          res = client.chat.completions.create(
+              model="hal-2.0",
+              messages=[{"role": "user", "content": prompt}],
+          )
+          raw = res.choices[0].message.content.strip()
+          if raw.startswith("```"):
+              raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+
+          os.makedirs("public/audio", exist_ok=True)
+          with open("public/story.json", "w", encoding="utf-8") as f:
+              f.write(raw)
+
+          data = json.loads(raw)
+          tts_resp = requests.post(
+              "https://api.elevenlabs.io/v1/text-to-speech/pNInz6obpgDQGcFmaJgB",
+              headers={
+                  "xi-api-key": os.environ["ELEVENLABS_API_KEY"],
+                  "Content-Type": "application/json",
+              },
+              json={
+                  "text": data["narration"],
+                  "model_id": "eleven_multilingual_v2",
+              },
+              timeout=60,
+          )
+          tts_resp.raise_for_status()
+          with open("public/audio/narration.mp3", "wb") as f:
+              f.write(tts_resp.content)
+          print("Generated story.json and public/audio/narration.mp3 successfully.")
+          EOF
+
+      - name: Check if Remotion project exists
+        id: check_pkg
+        run: |
+          if [ -f "package.json" ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "No package.json found yet — push your Remotion project files to render."
+          fi
 
       - name: Install dependencies
-        run: npm ci
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm install
 
       - name: Render video with Remotion
+        if: steps.check_pkg.outputs.exists == 'true'
         run: npx remotion render Main out/video.mp4 --concurrency=3
 
       - name: Upload rendered MP4
+        if: steps.check_pkg.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: b6-rendered-video
