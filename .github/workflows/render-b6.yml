@@ -1,0 +1,38 @@
+name: Render B6 Video
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: {}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Bangla fonts & Chromium deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-beng libnss3 libgbm1 libasound2t64
+          fc-cache -fv
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render video with Remotion
+        run: npx remotion render Main out/video.mp4 --concurrency=3
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: b6-rendered-video
+          path: out/video.mp4
+          retention-days: 14
