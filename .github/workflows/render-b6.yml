@@ -29,8 +29,8 @@ jobs:
           fc-cache -fv
           pip install --break-system-packages openai requests
 
-      - name: Generate Bangla Script & Voiceover via Radium Cloud (hal-2.0) + ElevenLabs
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+     - name: Generate Bangla Script & Voiceover via Radium Cloud (hal-2.0) + ElevenLabs
+        if: ${{ github.event_name == 'workflow_dispatch' || !hashFiles('public/story.json') }}
         env:
           RADIUM_API_KEY: ${{ secrets.RADIUM_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
