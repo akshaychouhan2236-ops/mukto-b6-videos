@@ -1,9 +1,10 @@
 import json
 import os
+import struct
 import subprocess
-from pathlib import Path
-import urllib.request
 import urllib.error
+import urllib.request
+from pathlib import Path
 
 STORY_PATH = Path("public/story.json")
 AUDIO_PATH = Path("public/audio/narration.mp3")
@@ -16,24 +17,52 @@ MODELS = [
 DEFAULT_VOICE_ID = "21m00Tcm4TlvDq8ikWAM"
 
 
-def build_silent_mp3(target: Path, duration_sec: int = 60) -> None:
+def build_silent_audio(target: Path, duration_sec: int = 60) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "lavfi",
-            "-i",
-            "anullsrc=r=44100:cl=mono",
-            "-t",
-            str(duration_sec),
-            "-q:a",
-            "4",
-            str(target),
-        ],
-        check=True,
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "lavfi",
+                "-i",
+                "anullsrc=r=44100:cl=mono",
+                "-t",
+                str(duration_sec),
+                "-q:a",
+                "4",
+                str(target),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return
+    except Exception:
+        pass
+
+    # Fallback valid WAV/PCM container if ffmpeg is unavailable
+    sample_rate = 22050
+    num_samples = sample_rate * duration_sec
+    data_size = num_samples * 2
+    header = struct.pack(
+        "<4sI4s4sIHHIIHH4sI",
+        b"RIFF",
+        36 + data_size,
+        b"WAVE",
+        b"fmt ",
+        16,
+        1,
+        1,
+        sample_rate,
+        sample_rate * 2,
+        2,
+        16,
+        b"data",
+        data_size,
     )
+    target.write_bytes(header + (b"\x00\x00" * num_samples))
 
 
 def main() -> None:
@@ -56,8 +85,8 @@ def main() -> None:
     voice_id = os.getenv("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_VOICE_ID
 
     if not api_key:
-        print("ELEVENLABS_API_KEY not found; generating silent fallback MP3.")
-        build_silent_mp3(AUDIO_PATH, 60)
+        print("ELEVENLABS_API_KEY not set; generating fallback audio.")
+        build_silent_audio(AUDIO_PATH, 60)
         return
 
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
@@ -93,8 +122,8 @@ def main() -> None:
         except Exception as exc:
             print(f"Model {model_id} failed: {exc}")
 
-    print("All ElevenLabs models failed; generating silent fallback MP3.")
-    build_silent_mp3(AUDIO_PATH, 60)
+    print("All ElevenLabs models failed; generating fallback audio.")
+    build_silent_audio(AUDIO_PATH, 60)
 
 
 if __name__ == "__main__":
