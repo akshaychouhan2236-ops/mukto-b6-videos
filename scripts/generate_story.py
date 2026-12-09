@@ -6,83 +6,69 @@ from openai import OpenAI
 OUTPUT_PATH = Path("public/story.json")
 
 FALLBACK_STORY = {
-    "title": "মুক্তোর ড্রামাটিক সকাল আর ছোট্ট মেয়ের কাণ্ড",
+    "title": "মুক্তোর চশমা রহস্য আর ছোট্ট মেয়ের কাণ্ড",
+    "style": "B1_minimal_line_art",
     "fps": 30,
     "total_frames": 1800,
     "scenes": [
         {
             "id": 1,
-            "duration_sec": 10,
-            "setting": "living_room",
-            "camera": "follow_walk",
+            "acting_beat": "search_glasses",
+            "prop": "glasses_on_head",
             "emotion": "dramatic",
-            "mukto_action": "walk_dramatic",
-            "rumky_action": "calm_smile",
-            "baby_action": "crawl_play",
-            "narration_bn": "সকাল হতেই মুক্তো ভাই একদম নাটকীয় ভঙ্গিতে হাঁটা শুরু করল, যেন আজ বিশাল কোনো অভিযান আছে!",
-            "subtitle_bn": "সকাল হতেই মুক্তোর নাটকীয় হাঁটা শুরু!"
+            "narration_bn": "সকালবেলা ঘুম থেকে উঠেই মুক্তো হন্যে হয়ে সারা ঘরে নিজের চশমা খুঁজতে লাগল, অথচ চশমাটা তার কপালেই ছিল!",
+            "subtitle_bn": "কপালে চশমা রেখেই মুক্তোর চশমা খোঁজা!"
         },
         {
             "id": 2,
-            "duration_sec": 10,
-            "setting": "living_room",
-            "camera": "zoom_in",
+            "acting_beat": "toy_steal",
+            "prop": "toy_ball",
             "emotion": "mischievous",
-            "mukto_action": "search_glasses",
-            "rumky_action": "gentle_laugh",
-            "baby_action": "waddle_run",
-            "narration_bn": "চশমা খুঁজতে খুঁজতে মুক্তো যখন ব্যস্ত, ছোট্ট মেয়েটি তখন চুপিচুপি খেলনা নিয়ে দৌড় দিল!",
-            "subtitle_bn": "চশমা খুঁজতে গিয়ে ছোট্ট মেয়ের দৌড়!"
+            "narration_bn": "এই সুযোগে ছোট্ট মেয়েটি চুপিচুপি এসে বাবার চায়ের কাপের পাশ থেকে রঙিন বলটা নিয়ে খিলখিল করে পালিয়ে গেল।",
+            "subtitle_bn": "ছোট্ট মেয়ের দুষ্টুমি আর বল নিয়ে দৌড়!"
         },
         {
             "id": 3,
-            "duration_sec": 10,
-            "setting": "garden",
-            "camera": "pan_right",
-            "emotion": "playful",
-            "mukto_action": "chase_walk",
-            "rumky_action": "stroll_wave",
-            "baby_action": "waddle_run",
-            "narration_bn": "বারান্দা পেরিয়ে উঠোনে যেতেই মুক্তো পিছু নিল, আর রুমকি মিষ্টি হেসে হাত নাড়তে নাড়তে এগিয়ে এল।",
-            "subtitle_bn": "উঠোনে ধাওয়া আর রুমকির মিষ্টি হাসি!"
+            "acting_beat": "dramatic_shock",
+            "prop": "coffee_mug",
+            "emotion": "surprised",
+            "narration_bn": "হঠাৎ পায়ের কাছে খেলনা দেখে মুক্তো এমন নাটকীয়ভাবে চমকে উঠল, যেন ঘরের ভেতর বাঘ ঢুকে পড়েছে!",
+            "subtitle_bn": "খেলনা দেখে মুক্তোর নাটকীয় চিৎকার!"
         },
         {
             "id": 4,
-            "duration_sec": 10,
-            "setting": "garden",
-            "camera": "dramatic_shake",
-            "emotion": "surprised",
-            "mukto_action": "dramatic_gasp",
-            "rumky_action": "calm_smile",
-            "baby_action": "hop_joy",
-            "narration_bn": "হঠাৎ ছোট্ট মেয়েটি এমন এক কাণ্ড ঘটাল যে মুক্তোর চশমা প্রায় নাকের ডগা থেকে পড়ে যাওয়ার জোগাড়!",
-            "subtitle_bn": "ছোট্ট মেয়ের কাণ্ডে মুক্তোর চক্ষু চড়কগাছ!"
+            "acting_beat": "rumky_points",
+            "prop": "tea_cup",
+            "emotion": "warm",
+            "narration_bn": "রুমকি শান্তভাবে হাসতে হাসতে আঙুল তুলে দেখিয়ে দিল, ওগো তোমার চশমা তো তোমার কপালের ওপরেই বসে আছে!",
+            "subtitle_bn": "রুমকির মিষ্টি হাসি: চশমা তো কপালেই!"
         },
         {
             "id": 5,
-            "duration_sec": 10,
-            "setting": "living_room",
-            "camera": "wide",
-            "emotion": "warm",
-            "mukto_action": "walk_happy",
-            "rumky_action": "stroll_wave",
-            "baby_action": "hop_joy",
-            "narration_bn": "রুমকির শান্ত আর মমতাময় হাসিতে পুরো ঘরের পরিবেশ মুহূর্তেই হালকা আর আনন্দে ভরে উঠল।",
-            "subtitle_bn": "রুমকির মমতায় হাসিখুশি পরিবেশ!"
+            "acting_beat": "peekaboo_play",
+            "prop": "couch_peek",
+            "emotion": "playful",
+            "narration_bn": "ততক্ষণে ছোট্ট মেয়েটি সোফার আড়াল থেকে উঁকি দিয়ে বাবার দিকে তাকিয়ে মিষ্টি করে হাততালি দিতে লাগল।",
+            "subtitle_bn": "সোফার আড়াল থেকে ছোট্ট মেয়ের উঁকি!"
         },
         {
             "id": 6,
-            "duration_sec": 10,
-            "setting": "living_room",
-            "camera": "zoom_in",
+            "acting_beat": "family_hug",
+            "prop": "hearts",
             "emotion": "loving",
-            "mukto_action": "hug_pose",
-            "rumky_action": "hug_pose",
-            "baby_action": "hop_joy",
-            "narration_bn": "দিনশেষে মুক্তো, রুমকি আর ছোট্ট মেয়ের এই খুনসুটি আর ভালোবাসাই পরিবারের সবচেয়ে বড় প্রাপ্তি।",
-            "subtitle_bn": "খুনসুটি আর ভালোবাসায় ভরা পরিবার।"
+            "narration_bn": "সব নাটক ভুলে মুক্তো হেসে ফেলল, আর রুমকি ও ছোট্ট মেয়েকে জড়িয়ে ধরে শুরু হলো তাদের সুন্দর সকাল।",
+            "subtitle_bn": "হাসি আর ভালোবাসায় ভরা মিষ্টি সকাল।"
         }
     ]
+}
+
+VALID_BEATS = {
+    "search_glasses",
+    "toy_steal",
+    "dramatic_shock",
+    "rumky_points",
+    "peekaboo_play",
+    "family_hug",
 }
 
 
@@ -98,7 +84,7 @@ def generate_story() -> dict:
     )
 
     prompt = """
-Create a 6-scene 60-second (each scene 10 seconds, total 60 seconds) funny, warm Bangla family story in JSON format.
+Create a 6-scene funny, warm Bangla family story in JSON format for a B1 Minimal Line Art stickman video.
 Characters:
 - Mukto (মুক্তো): 27-year-old dad wearing glasses, dramatic, funny, deeply loving.
 - Rumky (রুমকি): Sweet, calm, warm wife.
@@ -106,19 +92,16 @@ Characters:
 
 Return ONLY valid JSON with keys:
 - "title": string (Bangla)
+- "style": "B1_minimal_line_art"
 - "fps": 30
-- "total_frames": 1800
 - "scenes": array of 6 objects, each having:
   - "id": 1..6
-  - "duration_sec": 10
-  - "setting": one of "living_room" or "garden"
-  - "camera": one of "follow_walk", "zoom_in", "pan_right", "dramatic_shake", "wide"
-  - "emotion": one of "dramatic", "mischievous", "playful", "surprised", "warm", "loving"
-  - "mukto_action": one of "walk_dramatic", "search_glasses", "chase_walk", "dramatic_gasp", "walk_happy", "hug_pose"
-  - "rumky_action": one of "calm_smile", "gentle_laugh", "stroll_wave", "hug_pose"
-  - "baby_action": one of "crawl_play", "waddle_run", "hop_joy"
-  - "narration_bn": natural, expressive Bangla voiceover sentence (~12-18 Bangla words)
-  - "subtitle_bn": short catchy Bangla caption (4-7 Bangla words)
+  - "acting_beat": MUST use these exact 6 values in order or matching the story:
+      "search_glasses", "toy_steal", "dramatic_shock", "rumky_points", "peekaboo_play", "family_hug"
+  - "prop": one of "glasses_on_head", "toy_ball", "coffee_mug", "tea_cup", "couch_peek", "hearts"
+  - "emotion": one of "dramatic", "mischievous", "surprised", "warm", "playful", "loving"
+  - "narration_bn": natural, expressive Bangla voiceover sentence (14-20 Bangla words, clear and punchy)
+  - "subtitle_bn": short catchy Bangla caption (5-8 Bangla words)
 """
 
     try:
@@ -127,14 +110,11 @@ Return ONLY valid JSON with keys:
             messages=[
                 {
                     "role": "system",
-                    "content": "You are a Bangla animated story director. Output valid JSON only."
+                    "content": "You are a Bangla stickman video director. Output valid JSON only.",
                 },
-                {
-                    "role": "user",
-                    "content": prompt
-                }
+                {"role": "user", "content": prompt},
             ],
-            temperature=0.8,
+            temperature=0.75,
         )
         raw = response.choices[0].message.content or ""
         cleaned = raw.strip()
@@ -144,10 +124,17 @@ Return ONLY valid JSON with keys:
                 line for line in lines if not line.strip().startswith("```")
             ).strip()
         data = json.loads(cleaned)
-        if not isinstance(data.get("scenes"), list) or len(data["scenes"]) == 0:
+        scenes = data.get("scenes")
+        if not isinstance(scenes, list) or len(scenes) != 6:
             return FALLBACK_STORY
+
+        for idx, s in enumerate(scenes):
+            if s.get("acting_beat") not in VALID_BEATS:
+                s["acting_beat"] = FALLBACK_STORY["scenes"][idx]["acting_beat"]
+            s["id"] = idx + 1
+
         data["fps"] = 30
-        data["total_frames"] = 1800
+        data["style"] = "B1_minimal_line_art"
         return data
     except Exception as exc:
         print(f"Radium Cloud generation failed ({exc}); using fallback story.")
