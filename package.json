@@ -1,0 +1,14 @@
+{
+  "name": "mukto-b6-videos",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
