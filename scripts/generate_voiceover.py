@@ -1,13 +1,13 @@
 import json
+import math
 import os
-import struct
 import subprocess
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 STORY_PATH = Path("public/story.json")
-AUDIO_PATH = Path("public/audio/narration.mp3")
+AUDIO_DIR = Path("public/audio")
 
 MODELS = [
     "eleven_v4",
@@ -15,78 +15,58 @@ MODELS = [
     "eleven_multilingual_v2",
 ]
 DEFAULT_VOICE_ID = "21m00Tcm4TlvDq8ikWAM"
+FPS = 30
+SCENE_PAUSE_SEC = 0.45
 
 
-def build_silent_audio(target: Path, duration_sec: int = 60) -> None:
-    target.parent.mkdir(parents=True, exist_ok=True)
+def get_audio_duration(path: Path, fallback_sec: float = 6.0) -> float:
     try:
-        subprocess.run(
+        out = subprocess.check_output(
             [
-                "ffmpeg",
-                "-y",
-                "-f",
-                "lavfi",
-                "-i",
-                "anullsrc=r=44100:cl=mono",
-                "-t",
-                str(duration_sec),
-                "-q:a",
-                "4",
-                str(target),
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(path),
             ],
-            check=True,
-            stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-        )
-        return
-    except Exception:
-        pass
+        ).decode("utf-8").strip()
+        val = float(out)
+        if val > 0.2:
+            return val
+    except Exception as exc:
+        print(f"ffprobe failed for {path}: {exc}")
+    return fallback_sec
 
-    # Fallback valid WAV/PCM container if ffmpeg is unavailable
-    sample_rate = 22050
-    num_samples = sample_rate * duration_sec
-    data_size = num_samples * 2
-    header = struct.pack(
-        "<4sI4s4sIHHIIHH4sI",
-        b"RIFF",
-        36 + data_size,
-        b"WAVE",
-        b"fmt ",
-        16,
-        1,
-        1,
-        sample_rate,
-        sample_rate * 2,
-        2,
-        16,
-        b"data",
-        data_size,
+
+def build_silent_mp3(target: Path, duration_sec: float = 5.0) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=r=44100:cl=mono",
+            "-t",
+            f"{duration_sec:.2f}",
+            "-q:a",
+            "4",
+            str(target),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
-    target.write_bytes(header + (b"\x00\x00" * num_samples))
 
 
-def main() -> None:
-    AUDIO_PATH.parent.mkdir(parents=True, exist_ok=True)
-
-    narration_text = ""
-    if STORY_PATH.exists():
-        story = json.loads(STORY_PATH.read_text(encoding="utf-8"))
-        parts = [
-            s.get("narration_bn", "").strip()
-            for s in story.get("scenes", [])
-            if s.get("narration_bn", "").strip()
-        ]
-        narration_text = " ... ".join(parts)
-
-    if not narration_text:
-        narration_text = "মুক্তো, রুমকি আর ছোট্ট মেয়ের মজার ও ভালোবাসায় ভরা একটি সুন্দর সকাল।"
-
-    api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
-    voice_id = os.getenv("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_VOICE_ID
-
+def synthesize_scene(text: str, target: Path, api_key: str, voice_id: str) -> None:
     if not api_key:
-        print("ELEVENLABS_API_KEY not set; generating fallback audio.")
-        build_silent_audio(AUDIO_PATH, 60)
+        build_silent_mp3(target, 5.5)
         return
 
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
@@ -98,11 +78,11 @@ def main() -> None:
 
     for model_id in MODELS:
         payload = json.dumps({
-            "text": narration_text,
+            "text": text,
             "model_id": model_id,
             "voice_settings": {
-                "stability": 0.45,
-                "similarity_boost": 0.8,
+                "stability": 0.48,
+                "similarity_boost": 0.80,
                 "style": 0.35,
                 "use_speaker_boost": True,
             },
@@ -113,17 +93,49 @@ def main() -> None:
             with urllib.request.urlopen(req, timeout=90) as resp:
                 audio_bytes = resp.read()
                 if audio_bytes and len(audio_bytes) > 500:
-                    AUDIO_PATH.write_bytes(audio_bytes)
-                    print(f"Generated Bangla voiceover using model: {model_id} -> {AUDIO_PATH}")
+                    target.write_bytes(audio_bytes)
+                    print(f"Synthesized {target.name} with {model_id} ({len(audio_bytes)} bytes)")
                     return
         except urllib.error.HTTPError as http_err:
             body = http_err.read().decode("utf-8", errors="ignore")
-            print(f"Model {model_id} failed with HTTP {http_err.code}: {body[:200]}")
+            print(f"[{target.name}] {model_id} HTTP {http_err.code}: {body[:160]}")
         except Exception as exc:
-            print(f"Model {model_id} failed: {exc}")
+            print(f"[{target.name}] {model_id} error: {exc}")
 
-    print("All ElevenLabs models failed; generating fallback audio.")
-    build_silent_audio(AUDIO_PATH, 60)
+    print(f"[{target.name}] All ElevenLabs models failed; writing silent fallback.")
+    build_silent_mp3(target, 5.5)
+
+
+def main() -> None:
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    if not STORY_PATH.exists():
+        raise FileNotFoundError(f"Missing {STORY_PATH}. Run scripts/generate_story.py first.")
+
+    story = json.loads(STORY_PATH.read_text(encoding="utf-8"))
+    api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    voice_id = os.getenv("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_VOICE_ID
+
+    total_frames = 0
+    for idx, scene in enumerate(story.get("scenes", []), start=1):
+        narration = scene.get("narration_bn", "").strip() or "মুক্তো, রুমকি আর ছোট্ট মেয়ের মজার গল্প।"
+        filename = f"scene_{idx}.mp3"
+        audio_path = AUDIO_DIR / filename
+
+        synthesize_scene(narration, audio_path, api_key, voice_id)
+        exact_sec = get_audio_duration(audio_path, fallback_sec=5.5)
+        scene_sec = round(exact_sec + SCENE_PAUSE_SEC, 2)
+        scene_frames = max(90, math.ceil(scene_sec * FPS))
+
+        scene["audio_file"] = f"audio/{filename}"
+        scene["audio_duration_sec"] = round(exact_sec, 2)
+        scene["duration_sec"] = scene_sec
+        scene["duration_frames"] = scene_frames
+        total_frames += scene_frames
+
+    story["fps"] = FPS
+    story["total_frames"] = total_frames
+    STORY_PATH.write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Synced {len(story['scenes'])} scenes -> total {total_frames} frames ({total_frames / FPS:.1f}s)")
 
 
 if __name__ == "__main__":
