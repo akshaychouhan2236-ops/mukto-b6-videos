@@ -1,6 +1,8 @@
 import React from "react";
 import { Composition, staticFile } from "remotion";
 import { B6StoryVideo, StoryData } from "./B6StoryVideo";
+import { RobotStory } from "./compositions/RobotStory";
+import robotTimeline from "./compositions/RobotStory/timeline.json";
 
 export const DEFAULT_STORY: StoryData = {
   title: "মুক্তোর চশমা রহস্য আর ছোট্ট মেয়ের কাণ্ড",
@@ -112,6 +114,14 @@ export const RemotionRoot: React.FC = () => {
             props,
           };
         }}
+      />
+      <Composition
+        id="RobotStory"
+        component={RobotStory}
+        durationInFrames={(robotTimeline as { totalFrames: number }).totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );

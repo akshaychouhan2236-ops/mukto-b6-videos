@@ -1,0 +1,1573 @@
+{
+  "title": "রুহির রোবট আর জাদুর নির্দেশ",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "mode": "silent",
+  "titleDurSec": 2,
+  "titleFrames": 60,
+  "totalSec": 131.9,
+  "totalFrames": 3957,
+  "grid": {
+    "cols": 5,
+    "rows": 3,
+    "start": [
+      0,
+      0
+    ],
+    "facing": "right",
+    "goal": [
+      4,
+      2
+    ]
+  },
+  "speakers": {
+    "NARRATOR": {
+      "tag": "মুক্ত",
+      "color": "#1F3A93"
+    },
+    "RUMKY": {
+      "tag": "রুমকি",
+      "color": "#0E9AA7"
+    },
+    "RUSMY": {
+      "tag": "রুসমি",
+      "color": "#7B4FBF"
+    },
+    "RUHI": {
+      "tag": "রুহি",
+      "color": "#E85D9B"
+    },
+    "MEHEK": {
+      "tag": "মেহেক",
+      "color": "#F2B705"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "visual": "Rainy Friday afternoon in a Dhaka apartment living room: rain on the window, family on the sofa and floor cushions, Mehek pointing at a small robot.",
+      "startSec": 2,
+      "endSec": 16.6,
+      "startFrame": 60,
+      "endFrame": 498,
+      "lines": [
+        {
+          "index": 1,
+          "sceneId": 1,
+          "sceneLineIndex": 1,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "শুক্রবারের বৃষ্টির দুপুর। বাইরে যাওয়া বন্ধ, তাই আমরা সবাই বসার ঘরে।",
+          "startSec": 2,
+          "endSec": 8,
+          "startFrame": 60,
+          "endFrame": 240,
+          "audioFile": null
+        },
+        {
+          "index": 2,
+          "sceneId": 1,
+          "sceneLineIndex": 2,
+          "speaker": "RUSMY",
+          "tag": "রুসমি",
+          "color": "#7B4FBF",
+          "text": "আজ আমরা একটা মজার খেলা খেলব। কম্পিউটারের মতো ভাবার খেলা!",
+          "startSec": 8.3,
+          "endSec": 13.3,
+          "startFrame": 249,
+          "endFrame": 399,
+          "audioFile": null
+        },
+        {
+          "index": 3,
+          "sceneId": 1,
+          "sceneLineIndex": 3,
+          "speaker": "MEHEK",
+          "tag": "মেহেক",
+          "color": "#F2B705",
+          "text": "রোবট!",
+          "startSec": 13.6,
+          "endSec": 15.6,
+          "startFrame": 408,
+          "endFrame": 468,
+          "audioFile": null
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": 2,
+      "visual": "Rusmy has taped a grid on the floor; the robot sits in one corner, a cupcake in the opposite corner. Ruhi stands over the robot.",
+      "startSec": 16.6,
+      "endSec": 42.8,
+      "startFrame": 498,
+      "endFrame": 1284,
+      "lines": [
+        {
+          "index": 4,
+          "sceneId": 2,
+          "sceneLineIndex": 1,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "রুসমি মেঝেতে টেপ দিয়ে একটা ছক বানাল। এক কোণায় ছোট্ট রোবট, অন্য কোণায় একটা কাপকেক।",
+          "startSec": 16.6,
+          "endSec": 23.6,
+          "startFrame": 498,
+          "endFrame": 708,
+          "audioFile": null
+        },
+        {
+          "index": 5,
+          "sceneId": 2,
+          "sceneLineIndex": 2,
+          "speaker": "RUSMY",
+          "tag": "রুসমি",
+          "color": "#7B4FBF",
+          "text": "রুহি, রোবটকে কেকের কাছে পাঠাতে পারবে?",
+          "startSec": 23.9,
+          "endSec": 27.9,
+          "startFrame": 717,
+          "endFrame": 837,
+          "audioFile": null
+        },
+        {
+          "index": 6,
+          "sceneId": 2,
+          "sceneLineIndex": 3,
+          "speaker": "RUHI",
+          "tag": "রুহি",
+          "color": "#E85D9B",
+          "text": "খুব সোজা! রোবট, যাও!",
+          "startSec": 28.2,
+          "endSec": 31.7,
+          "startFrame": 846,
+          "endFrame": 951,
+          "audioFile": null
+        },
+        {
+          "index": 7,
+          "sceneId": 2,
+          "sceneLineIndex": 4,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "কিন্তু রোবট নড়লই না।",
+          "startSec": 32,
+          "endSec": 34.5,
+          "startFrame": 960,
+          "endFrame": 1035,
+          "audioFile": null
+        },
+        {
+          "index": 8,
+          "sceneId": 2,
+          "sceneLineIndex": 5,
+          "speaker": "RUSMY",
+          "tag": "রুসমি",
+          "color": "#7B4FBF",
+          "text": "কম্পিউটার নিজে নিজে বুঝে নিতে পারে না। তাকে ধাপে ধাপে বলতে হয়, ঠিক যেমন রান্নার রেসিপি।",
+          "startSec": 34.8,
+          "endSec": 41.8,
+          "startFrame": 1044,
+          "endFrame": 1254,
+          "audioFile": null
+        }
+      ],
+      "events": [
+        {
+          "at": "line:3:end",
+          "do": "idle_beep",
+          "sceneId": 2,
+          "atSec": 31.7,
+          "atFrame": 951,
+          "lineEndSec": 31.7,
+          "lineEndFrame": 951
+        },
+        {
+          "at": "line:4:start",
+          "do": "shrug",
+          "sceneId": 2,
+          "atSec": 32,
+          "atFrame": 960,
+          "lineEndSec": 34.5,
+          "lineEndFrame": 1035
+        },
+        {
+          "at": "line:5:start",
+          "do": "badge",
+          "label": "ধাপে ধাপে",
+          "icon": "stairs",
+          "sceneId": 2,
+          "atSec": 34.8,
+          "atFrame": 1044,
+          "lineEndSec": 41.8,
+          "lineEndFrame": 1254
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "visual": "Ruhi types commands on a tablet; the code panel slides in; the robot walks five steps along the bottom row and bumps into the wall.",
+      "startSec": 42.8,
+      "endSec": 72.8,
+      "startFrame": 1284,
+      "endFrame": 2184,
+      "lines": [
+        {
+          "index": 9,
+          "sceneId": 3,
+          "sceneLineIndex": 1,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "এবার রুহি ট্যাবলেটে নির্দেশ সাজাল: সামনে, সামনে, সামনে, সামনে, সামনে।",
+          "startSec": 42.8,
+          "endSec": 49.3,
+          "startFrame": 1284,
+          "endFrame": 1479,
+          "audioFile": null
+        },
+        {
+          "index": 10,
+          "sceneId": 3,
+          "sceneLineIndex": 2,
+          "speaker": "MEHEK",
+          "tag": "মেহেক",
+          "color": "#F2B705",
+          "text": "আবার!",
+          "startSec": 49.6,
+          "endSec": 51.6,
+          "startFrame": 1488,
+          "endFrame": 1548,
+          "audioFile": null
+        },
+        {
+          "index": 11,
+          "sceneId": 3,
+          "sceneLineIndex": 3,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "রোবট পাঁচ ধাপ এগিয়ে দেয়ালে ঠক করে ধাক্কা খেল।",
+          "startSec": 51.9,
+          "endSec": 56.9,
+          "startFrame": 1557,
+          "endFrame": 1707,
+          "audioFile": null
+        },
+        {
+          "index": 12,
+          "sceneId": 3,
+          "sceneLineIndex": 4,
+          "speaker": "RUHI",
+          "tag": "রুহি",
+          "color": "#E85D9B",
+          "text": "ইশ! কেক তো ওপরে ছিল!",
+          "startSec": 57.2,
+          "endSec": 60.7,
+          "startFrame": 1716,
+          "endFrame": 1821,
+          "audioFile": null
+        },
+        {
+          "index": 13,
+          "sceneId": 3,
+          "sceneLineIndex": 5,
+          "speaker": "RUSMY",
+          "tag": "রুসমি",
+          "color": "#7B4FBF",
+          "text": "ভয় নেই। কোডে ভুলকে বলে বাগ, আর ভুল খুঁজে ঠিক করার নাম ডিবাগ।",
+          "startSec": 61,
+          "endSec": 68,
+          "startFrame": 1830,
+          "endFrame": 2040,
+          "audioFile": null
+        },
+        {
+          "index": 14,
+          "sceneId": 3,
+          "sceneLineIndex": 6,
+          "speaker": "RUHI",
+          "tag": "রুহি",
+          "color": "#E85D9B",
+          "text": "আমি বাঁয়ে ঘুরতে ভুলে গেছি!",
+          "startSec": 68.3,
+          "endSec": 71.8,
+          "startFrame": 2049,
+          "endFrame": 2154,
+          "audioFile": null
+        }
+      ],
+      "events": [
+        {
+          "at": "line:1:start",
+          "do": "code",
+          "lines": [
+            "forward()",
+            "forward()",
+            "forward()",
+            "forward()",
+            "forward()"
+          ],
+          "sceneId": 3,
+          "atSec": 42.8,
+          "atFrame": 1284,
+          "lineEndSec": 49.3,
+          "lineEndFrame": 1479
+        },
+        {
+          "at": "line:3:start",
+          "do": "run",
+          "moves": [
+            "F",
+            "F",
+            "F",
+            "F",
+            "F"
+          ],
+          "bump": true,
+          "sceneId": 3,
+          "atSec": 51.9,
+          "atFrame": 1557,
+          "lineEndSec": 56.9,
+          "lineEndFrame": 1707,
+          "simulation": {
+            "finalPos": [
+              4,
+              0
+            ],
+            "finalFacing": "right",
+            "steps": [
+              {
+                "move": "F",
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  1,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  1,
+                  0
+                ],
+                "to": [
+                  2,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  2,
+                  0
+                ],
+                "to": [
+                  3,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  3,
+                  0
+                ],
+                "to": [
+                  4,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  4,
+                  0
+                ],
+                "to": [
+                  4,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": true
+              }
+            ]
+          }
+        },
+        {
+          "at": "line:5:start",
+          "do": "bug",
+          "label": "BUG",
+          "lines": [
+            5
+          ],
+          "sceneId": 3,
+          "atSec": 61,
+          "atFrame": 1830,
+          "lineEndSec": 68,
+          "lineEndFrame": 2040
+        },
+        {
+          "at": "line:5:start",
+          "do": "badge",
+          "label": "ডিবাগ",
+          "icon": "bug",
+          "sceneId": 3,
+          "atSec": 61,
+          "atFrame": 1830,
+          "lineEndSec": 68,
+          "lineEndFrame": 2040
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "visual": "Corrected code; the robot walks four cells, turns left, walks two cells and reaches the cupcake. The code folds into a loop. Ruhi cheers.",
+      "startSec": 72.8,
+      "endSec": 98.7,
+      "startFrame": 2184,
+      "endFrame": 2961,
+      "lines": [
+        {
+          "index": 15,
+          "sceneId": 4,
+          "sceneLineIndex": 1,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "এবার নির্দেশ হলো: চার ধাপ সামনে, বাঁয়ে ঘোরো, দুই ধাপ সামনে।",
+          "startSec": 72.8,
+          "endSec": 78.8,
+          "startFrame": 2184,
+          "endFrame": 2364,
+          "audioFile": null
+        },
+        {
+          "index": 16,
+          "sceneId": 4,
+          "sceneLineIndex": 2,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "রোবট ঠিকঠাক চলল, আর কেকের কাছে পৌঁছে গেল!",
+          "startSec": 78.8,
+          "endSec": 83.3,
+          "startFrame": 2364,
+          "endFrame": 2499,
+          "audioFile": null
+        },
+        {
+          "index": 17,
+          "sceneId": 4,
+          "sceneLineIndex": 3,
+          "speaker": "RUHI",
+          "tag": "রুহি",
+          "color": "#E85D9B",
+          "text": "হুররে! আমি পেরেছি!",
+          "startSec": 83.6,
+          "endSec": 86.6,
+          "startFrame": 2508,
+          "endFrame": 2598,
+          "audioFile": null
+        },
+        {
+          "index": 18,
+          "sceneId": 4,
+          "sceneLineIndex": 4,
+          "speaker": "RUSMY",
+          "tag": "রুসমি",
+          "color": "#7B4FBF",
+          "text": "এবার একটা জাদু দেখো। একই কাজ বারবার করতে হলে লিখতে হয়, চার বার করো, সামনে। একে বলে লুপ।",
+          "startSec": 86.9,
+          "endSec": 95.4,
+          "startFrame": 2607,
+          "endFrame": 2862,
+          "audioFile": null
+        },
+        {
+          "index": 19,
+          "sceneId": 4,
+          "sceneLineIndex": 5,
+          "speaker": "MEHEK",
+          "tag": "মেহেক",
+          "color": "#F2B705",
+          "text": "ওয়াও!",
+          "startSec": 95.7,
+          "endSec": 97.7,
+          "startFrame": 2871,
+          "endFrame": 2931,
+          "audioFile": null
+        }
+      ],
+      "events": [
+        {
+          "at": "line:1:start",
+          "do": "fix",
+          "label": "FIXED",
+          "sceneId": 4,
+          "atSec": 72.8,
+          "atFrame": 2184,
+          "lineEndSec": 78.8,
+          "lineEndFrame": 2364
+        },
+        {
+          "at": "line:1:start",
+          "do": "code",
+          "lines": [
+            "forward()",
+            "forward()",
+            "forward()",
+            "forward()",
+            "turn_left()",
+            "forward()",
+            "forward()"
+          ],
+          "sceneId": 4,
+          "atSec": 72.8,
+          "atFrame": 2184,
+          "lineEndSec": 78.8,
+          "lineEndFrame": 2364
+        },
+        {
+          "at": "line:2:start",
+          "do": "run",
+          "moves": [
+            "F",
+            "F",
+            "F",
+            "F",
+            "L",
+            "F",
+            "F"
+          ],
+          "bump": false,
+          "sceneId": 4,
+          "atSec": 78.8,
+          "atFrame": 2364,
+          "lineEndSec": 83.3,
+          "lineEndFrame": 2499,
+          "simulation": {
+            "finalPos": [
+              4,
+              2
+            ],
+            "finalFacing": "up",
+            "steps": [
+              {
+                "move": "F",
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  1,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  1,
+                  0
+                ],
+                "to": [
+                  2,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  2,
+                  0
+                ],
+                "to": [
+                  3,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  3,
+                  0
+                ],
+                "to": [
+                  4,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "right",
+                "bumped": false
+              },
+              {
+                "move": "L",
+                "from": [
+                  4,
+                  0
+                ],
+                "to": [
+                  4,
+                  0
+                ],
+                "fromFacing": "right",
+                "toFacing": "up",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  4,
+                  0
+                ],
+                "to": [
+                  4,
+                  1
+                ],
+                "fromFacing": "up",
+                "toFacing": "up",
+                "bumped": false
+              },
+              {
+                "move": "F",
+                "from": [
+                  4,
+                  1
+                ],
+                "to": [
+                  4,
+                  2
+                ],
+                "fromFacing": "up",
+                "toFacing": "up",
+                "bumped": false
+              }
+            ]
+          }
+        },
+        {
+          "at": "line:3:start",
+          "do": "sparkle",
+          "sceneId": 4,
+          "atSec": 83.6,
+          "atFrame": 2508,
+          "lineEndSec": 86.6,
+          "lineEndFrame": 2598
+        },
+        {
+          "at": "line:4:start",
+          "do": "loop_refactor",
+          "lines": [
+            "repeat(4):",
+            "    forward()",
+            "turn_left()",
+            "repeat(2):",
+            "    forward()"
+          ],
+          "sceneId": 4,
+          "atSec": 86.9,
+          "atFrame": 2607,
+          "lineEndSec": 95.4,
+          "lineEndFrame": 2862
+        },
+        {
+          "at": "line:4:start",
+          "do": "badge",
+          "label": "লুপ",
+          "icon": "loop",
+          "sceneId": 4,
+          "atSec": 86.9,
+          "atFrame": 2607,
+          "lineEndSec": 95.4,
+          "lineEndFrame": 2862
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "visual": "Mehek taps a big button on the tablet with her tiny finger; the robot dances; everyone laughs.",
+      "startSec": 98.7,
+      "endSec": 113.3,
+      "startFrame": 2961,
+      "endFrame": 3399,
+      "lines": [
+        {
+          "index": 20,
+          "sceneId": 5,
+          "sceneLineIndex": 1,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "এরপর মেহেকের পালা। সে ট্যাবলেটে আঙুল দিয়ে একটা বোতাম চেপে দিল।",
+          "startSec": 98.7,
+          "endSec": 105.2,
+          "startFrame": 2961,
+          "endFrame": 3156,
+          "audioFile": null
+        },
+        {
+          "index": 21,
+          "sceneId": 5,
+          "sceneLineIndex": 2,
+          "speaker": "MEHEK",
+          "tag": "মেহেক",
+          "color": "#F2B705",
+          "text": "রোবট! কেক!",
+          "startSec": 105.5,
+          "endSec": 108.5,
+          "startFrame": 3165,
+          "endFrame": 3255,
+          "audioFile": null
+        },
+        {
+          "index": 22,
+          "sceneId": 5,
+          "sceneLineIndex": 3,
+          "speaker": "RUMKY",
+          "tag": "রুমকি",
+          "color": "#0E9AA7",
+          "text": "বাহ! আমাদের ছোট্ট মেহেকও প্রোগ্রামার!",
+          "startSec": 108.8,
+          "endSec": 112.3,
+          "startFrame": 3264,
+          "endFrame": 3369,
+          "audioFile": null
+        }
+      ],
+      "events": [
+        {
+          "at": "line:2:start",
+          "do": "dance",
+          "sceneId": 5,
+          "atSec": 105.5,
+          "atFrame": 3165,
+          "lineEndSec": 108.5,
+          "lineEndFrame": 3255
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "visual": "Rain stops, golden light through the window; the three badges return together; final wide shot of the family around the robot and cupcake.",
+      "startSec": 113.3,
+      "endSec": 131.9,
+      "startFrame": 3399,
+      "endFrame": 3957,
+      "lines": [
+        {
+          "index": 23,
+          "sceneId": 6,
+          "sceneLineIndex": 1,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "আজ আমরা তিনটা জিনিস শিখলাম। এক, ধাপে ধাপে নির্দেশ। দুই, ভুল পেলে ডিবাগ। তিন, বারবার করার কাজে লুপ।",
+          "startSec": 113.3,
+          "endSec": 122.8,
+          "startFrame": 3399,
+          "endFrame": 3684,
+          "audioFile": null
+        },
+        {
+          "index": 24,
+          "sceneId": 6,
+          "sceneLineIndex": 2,
+          "speaker": "RUHI",
+          "tag": "রুহি",
+          "color": "#E85D9B",
+          "text": "আমি বড় হয়ে প্রোগ্রামার হব!",
+          "startSec": 123.1,
+          "endSec": 126.1,
+          "startFrame": 3693,
+          "endFrame": 3783,
+          "audioFile": null
+        },
+        {
+          "index": 25,
+          "sceneId": 6,
+          "sceneLineIndex": 3,
+          "speaker": "NARRATOR",
+          "tag": "মুক্ত",
+          "color": "#1F3A93",
+          "text": "বৃষ্টি থামল, কিন্তু আমাদের খেলা থামল না।",
+          "startSec": 126.4,
+          "endSec": 130.4,
+          "startFrame": 3792,
+          "endFrame": 3912,
+          "audioFile": null
+        }
+      ],
+      "events": [
+        {
+          "at": "line:1:start",
+          "do": "recap",
+          "sceneId": 6,
+          "atSec": 113.3,
+          "atFrame": 3399,
+          "lineEndSec": 122.8,
+          "lineEndFrame": 3684
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "index": 1,
+      "sceneId": 1,
+      "sceneLineIndex": 1,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "শুক্রবারের বৃষ্টির দুপুর। বাইরে যাওয়া বন্ধ, তাই আমরা সবাই বসার ঘরে।",
+      "startSec": 2,
+      "endSec": 8,
+      "startFrame": 60,
+      "endFrame": 240,
+      "audioFile": null
+    },
+    {
+      "index": 2,
+      "sceneId": 1,
+      "sceneLineIndex": 2,
+      "speaker": "RUSMY",
+      "tag": "রুসমি",
+      "color": "#7B4FBF",
+      "text": "আজ আমরা একটা মজার খেলা খেলব। কম্পিউটারের মতো ভাবার খেলা!",
+      "startSec": 8.3,
+      "endSec": 13.3,
+      "startFrame": 249,
+      "endFrame": 399,
+      "audioFile": null
+    },
+    {
+      "index": 3,
+      "sceneId": 1,
+      "sceneLineIndex": 3,
+      "speaker": "MEHEK",
+      "tag": "মেহেক",
+      "color": "#F2B705",
+      "text": "রোবট!",
+      "startSec": 13.6,
+      "endSec": 15.6,
+      "startFrame": 408,
+      "endFrame": 468,
+      "audioFile": null
+    },
+    {
+      "index": 4,
+      "sceneId": 2,
+      "sceneLineIndex": 1,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "রুসমি মেঝেতে টেপ দিয়ে একটা ছক বানাল। এক কোণায় ছোট্ট রোবট, অন্য কোণায় একটা কাপকেক।",
+      "startSec": 16.6,
+      "endSec": 23.6,
+      "startFrame": 498,
+      "endFrame": 708,
+      "audioFile": null
+    },
+    {
+      "index": 5,
+      "sceneId": 2,
+      "sceneLineIndex": 2,
+      "speaker": "RUSMY",
+      "tag": "রুসমি",
+      "color": "#7B4FBF",
+      "text": "রুহি, রোবটকে কেকের কাছে পাঠাতে পারবে?",
+      "startSec": 23.9,
+      "endSec": 27.9,
+      "startFrame": 717,
+      "endFrame": 837,
+      "audioFile": null
+    },
+    {
+      "index": 6,
+      "sceneId": 2,
+      "sceneLineIndex": 3,
+      "speaker": "RUHI",
+      "tag": "রুহি",
+      "color": "#E85D9B",
+      "text": "খুব সোজা! রোবট, যাও!",
+      "startSec": 28.2,
+      "endSec": 31.7,
+      "startFrame": 846,
+      "endFrame": 951,
+      "audioFile": null
+    },
+    {
+      "index": 7,
+      "sceneId": 2,
+      "sceneLineIndex": 4,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "কিন্তু রোবট নড়লই না।",
+      "startSec": 32,
+      "endSec": 34.5,
+      "startFrame": 960,
+      "endFrame": 1035,
+      "audioFile": null
+    },
+    {
+      "index": 8,
+      "sceneId": 2,
+      "sceneLineIndex": 5,
+      "speaker": "RUSMY",
+      "tag": "রুসমি",
+      "color": "#7B4FBF",
+      "text": "কম্পিউটার নিজে নিজে বুঝে নিতে পারে না। তাকে ধাপে ধাপে বলতে হয়, ঠিক যেমন রান্নার রেসিপি।",
+      "startSec": 34.8,
+      "endSec": 41.8,
+      "startFrame": 1044,
+      "endFrame": 1254,
+      "audioFile": null
+    },
+    {
+      "index": 9,
+      "sceneId": 3,
+      "sceneLineIndex": 1,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "এবার রুহি ট্যাবলেটে নির্দেশ সাজাল: সামনে, সামনে, সামনে, সামনে, সামনে।",
+      "startSec": 42.8,
+      "endSec": 49.3,
+      "startFrame": 1284,
+      "endFrame": 1479,
+      "audioFile": null
+    },
+    {
+      "index": 10,
+      "sceneId": 3,
+      "sceneLineIndex": 2,
+      "speaker": "MEHEK",
+      "tag": "মেহেক",
+      "color": "#F2B705",
+      "text": "আবার!",
+      "startSec": 49.6,
+      "endSec": 51.6,
+      "startFrame": 1488,
+      "endFrame": 1548,
+      "audioFile": null
+    },
+    {
+      "index": 11,
+      "sceneId": 3,
+      "sceneLineIndex": 3,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "রোবট পাঁচ ধাপ এগিয়ে দেয়ালে ঠক করে ধাক্কা খেল।",
+      "startSec": 51.9,
+      "endSec": 56.9,
+      "startFrame": 1557,
+      "endFrame": 1707,
+      "audioFile": null
+    },
+    {
+      "index": 12,
+      "sceneId": 3,
+      "sceneLineIndex": 4,
+      "speaker": "RUHI",
+      "tag": "রুহি",
+      "color": "#E85D9B",
+      "text": "ইশ! কেক তো ওপরে ছিল!",
+      "startSec": 57.2,
+      "endSec": 60.7,
+      "startFrame": 1716,
+      "endFrame": 1821,
+      "audioFile": null
+    },
+    {
+      "index": 13,
+      "sceneId": 3,
+      "sceneLineIndex": 5,
+      "speaker": "RUSMY",
+      "tag": "রুসমি",
+      "color": "#7B4FBF",
+      "text": "ভয় নেই। কোডে ভুলকে বলে বাগ, আর ভুল খুঁজে ঠিক করার নাম ডিবাগ।",
+      "startSec": 61,
+      "endSec": 68,
+      "startFrame": 1830,
+      "endFrame": 2040,
+      "audioFile": null
+    },
+    {
+      "index": 14,
+      "sceneId": 3,
+      "sceneLineIndex": 6,
+      "speaker": "RUHI",
+      "tag": "রুহি",
+      "color": "#E85D9B",
+      "text": "আমি বাঁয়ে ঘুরতে ভুলে গেছি!",
+      "startSec": 68.3,
+      "endSec": 71.8,
+      "startFrame": 2049,
+      "endFrame": 2154,
+      "audioFile": null
+    },
+    {
+      "index": 15,
+      "sceneId": 4,
+      "sceneLineIndex": 1,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "এবার নির্দেশ হলো: চার ধাপ সামনে, বাঁয়ে ঘোরো, দুই ধাপ সামনে।",
+      "startSec": 72.8,
+      "endSec": 78.8,
+      "startFrame": 2184,
+      "endFrame": 2364,
+      "audioFile": null
+    },
+    {
+      "index": 16,
+      "sceneId": 4,
+      "sceneLineIndex": 2,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "রোবট ঠিকঠাক চলল, আর কেকের কাছে পৌঁছে গেল!",
+      "startSec": 78.8,
+      "endSec": 83.3,
+      "startFrame": 2364,
+      "endFrame": 2499,
+      "audioFile": null
+    },
+    {
+      "index": 17,
+      "sceneId": 4,
+      "sceneLineIndex": 3,
+      "speaker": "RUHI",
+      "tag": "রুহি",
+      "color": "#E85D9B",
+      "text": "হুররে! আমি পেরেছি!",
+      "startSec": 83.6,
+      "endSec": 86.6,
+      "startFrame": 2508,
+      "endFrame": 2598,
+      "audioFile": null
+    },
+    {
+      "index": 18,
+      "sceneId": 4,
+      "sceneLineIndex": 4,
+      "speaker": "RUSMY",
+      "tag": "রুসমি",
+      "color": "#7B4FBF",
+      "text": "এবার একটা জাদু দেখো। একই কাজ বারবার করতে হলে লিখতে হয়, চার বার করো, সামনে। একে বলে লুপ।",
+      "startSec": 86.9,
+      "endSec": 95.4,
+      "startFrame": 2607,
+      "endFrame": 2862,
+      "audioFile": null
+    },
+    {
+      "index": 19,
+      "sceneId": 4,
+      "sceneLineIndex": 5,
+      "speaker": "MEHEK",
+      "tag": "মেহেক",
+      "color": "#F2B705",
+      "text": "ওয়াও!",
+      "startSec": 95.7,
+      "endSec": 97.7,
+      "startFrame": 2871,
+      "endFrame": 2931,
+      "audioFile": null
+    },
+    {
+      "index": 20,
+      "sceneId": 5,
+      "sceneLineIndex": 1,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "এরপর মেহেকের পালা। সে ট্যাবলেটে আঙুল দিয়ে একটা বোতাম চেপে দিল।",
+      "startSec": 98.7,
+      "endSec": 105.2,
+      "startFrame": 2961,
+      "endFrame": 3156,
+      "audioFile": null
+    },
+    {
+      "index": 21,
+      "sceneId": 5,
+      "sceneLineIndex": 2,
+      "speaker": "MEHEK",
+      "tag": "মেহেক",
+      "color": "#F2B705",
+      "text": "রোবট! কেক!",
+      "startSec": 105.5,
+      "endSec": 108.5,
+      "startFrame": 3165,
+      "endFrame": 3255,
+      "audioFile": null
+    },
+    {
+      "index": 22,
+      "sceneId": 5,
+      "sceneLineIndex": 3,
+      "speaker": "RUMKY",
+      "tag": "রুমকি",
+      "color": "#0E9AA7",
+      "text": "বাহ! আমাদের ছোট্ট মেহেকও প্রোগ্রামার!",
+      "startSec": 108.8,
+      "endSec": 112.3,
+      "startFrame": 3264,
+      "endFrame": 3369,
+      "audioFile": null
+    },
+    {
+      "index": 23,
+      "sceneId": 6,
+      "sceneLineIndex": 1,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "আজ আমরা তিনটা জিনিস শিখলাম। এক, ধাপে ধাপে নির্দেশ। দুই, ভুল পেলে ডিবাগ। তিন, বারবার করার কাজে লুপ।",
+      "startSec": 113.3,
+      "endSec": 122.8,
+      "startFrame": 3399,
+      "endFrame": 3684,
+      "audioFile": null
+    },
+    {
+      "index": 24,
+      "sceneId": 6,
+      "sceneLineIndex": 2,
+      "speaker": "RUHI",
+      "tag": "রুহি",
+      "color": "#E85D9B",
+      "text": "আমি বড় হয়ে প্রোগ্রামার হব!",
+      "startSec": 123.1,
+      "endSec": 126.1,
+      "startFrame": 3693,
+      "endFrame": 3783,
+      "audioFile": null
+    },
+    {
+      "index": 25,
+      "sceneId": 6,
+      "sceneLineIndex": 3,
+      "speaker": "NARRATOR",
+      "tag": "মুক্ত",
+      "color": "#1F3A93",
+      "text": "বৃষ্টি থামল, কিন্তু আমাদের খেলা থামল না।",
+      "startSec": 126.4,
+      "endSec": 130.4,
+      "startFrame": 3792,
+      "endFrame": 3912,
+      "audioFile": null
+    }
+  ],
+  "events": [
+    {
+      "at": "line:3:end",
+      "do": "idle_beep",
+      "sceneId": 2,
+      "atSec": 31.7,
+      "atFrame": 951,
+      "lineEndSec": 31.7,
+      "lineEndFrame": 951
+    },
+    {
+      "at": "line:4:start",
+      "do": "shrug",
+      "sceneId": 2,
+      "atSec": 32,
+      "atFrame": 960,
+      "lineEndSec": 34.5,
+      "lineEndFrame": 1035
+    },
+    {
+      "at": "line:5:start",
+      "do": "badge",
+      "label": "ধাপে ধাপে",
+      "icon": "stairs",
+      "sceneId": 2,
+      "atSec": 34.8,
+      "atFrame": 1044,
+      "lineEndSec": 41.8,
+      "lineEndFrame": 1254
+    },
+    {
+      "at": "line:1:start",
+      "do": "code",
+      "lines": [
+        "forward()",
+        "forward()",
+        "forward()",
+        "forward()",
+        "forward()"
+      ],
+      "sceneId": 3,
+      "atSec": 42.8,
+      "atFrame": 1284,
+      "lineEndSec": 49.3,
+      "lineEndFrame": 1479
+    },
+    {
+      "at": "line:3:start",
+      "do": "run",
+      "moves": [
+        "F",
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "bump": true,
+      "sceneId": 3,
+      "atSec": 51.9,
+      "atFrame": 1557,
+      "lineEndSec": 56.9,
+      "lineEndFrame": 1707,
+      "simulation": {
+        "finalPos": [
+          4,
+          0
+        ],
+        "finalFacing": "right",
+        "steps": [
+          {
+            "move": "F",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              3,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              3,
+              0
+            ],
+            "to": [
+              4,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              4,
+              0
+            ],
+            "to": [
+              4,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": true
+          }
+        ]
+      }
+    },
+    {
+      "at": "line:5:start",
+      "do": "bug",
+      "label": "BUG",
+      "lines": [
+        5
+      ],
+      "sceneId": 3,
+      "atSec": 61,
+      "atFrame": 1830,
+      "lineEndSec": 68,
+      "lineEndFrame": 2040
+    },
+    {
+      "at": "line:5:start",
+      "do": "badge",
+      "label": "ডিবাগ",
+      "icon": "bug",
+      "sceneId": 3,
+      "atSec": 61,
+      "atFrame": 1830,
+      "lineEndSec": 68,
+      "lineEndFrame": 2040
+    },
+    {
+      "at": "line:1:start",
+      "do": "fix",
+      "label": "FIXED",
+      "sceneId": 4,
+      "atSec": 72.8,
+      "atFrame": 2184,
+      "lineEndSec": 78.8,
+      "lineEndFrame": 2364
+    },
+    {
+      "at": "line:1:start",
+      "do": "code",
+      "lines": [
+        "forward()",
+        "forward()",
+        "forward()",
+        "forward()",
+        "turn_left()",
+        "forward()",
+        "forward()"
+      ],
+      "sceneId": 4,
+      "atSec": 72.8,
+      "atFrame": 2184,
+      "lineEndSec": 78.8,
+      "lineEndFrame": 2364
+    },
+    {
+      "at": "line:2:start",
+      "do": "run",
+      "moves": [
+        "F",
+        "F",
+        "F",
+        "F",
+        "L",
+        "F",
+        "F"
+      ],
+      "bump": false,
+      "sceneId": 4,
+      "atSec": 78.8,
+      "atFrame": 2364,
+      "lineEndSec": 83.3,
+      "lineEndFrame": 2499,
+      "simulation": {
+        "finalPos": [
+          4,
+          2
+        ],
+        "finalFacing": "up",
+        "steps": [
+          {
+            "move": "F",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              3,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              3,
+              0
+            ],
+            "to": [
+              4,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "right",
+            "bumped": false
+          },
+          {
+            "move": "L",
+            "from": [
+              4,
+              0
+            ],
+            "to": [
+              4,
+              0
+            ],
+            "fromFacing": "right",
+            "toFacing": "up",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              4,
+              0
+            ],
+            "to": [
+              4,
+              1
+            ],
+            "fromFacing": "up",
+            "toFacing": "up",
+            "bumped": false
+          },
+          {
+            "move": "F",
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              4,
+              2
+            ],
+            "fromFacing": "up",
+            "toFacing": "up",
+            "bumped": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "line:3:start",
+      "do": "sparkle",
+      "sceneId": 4,
+      "atSec": 83.6,
+      "atFrame": 2508,
+      "lineEndSec": 86.6,
+      "lineEndFrame": 2598
+    },
+    {
+      "at": "line:4:start",
+      "do": "loop_refactor",
+      "lines": [
+        "repeat(4):",
+        "    forward()",
+        "turn_left()",
+        "repeat(2):",
+        "    forward()"
+      ],
+      "sceneId": 4,
+      "atSec": 86.9,
+      "atFrame": 2607,
+      "lineEndSec": 95.4,
+      "lineEndFrame": 2862
+    },
+    {
+      "at": "line:4:start",
+      "do": "badge",
+      "label": "লুপ",
+      "icon": "loop",
+      "sceneId": 4,
+      "atSec": 86.9,
+      "atFrame": 2607,
+      "lineEndSec": 95.4,
+      "lineEndFrame": 2862
+    },
+    {
+      "at": "line:2:start",
+      "do": "dance",
+      "sceneId": 5,
+      "atSec": 105.5,
+      "atFrame": 3165,
+      "lineEndSec": 108.5,
+      "lineEndFrame": 3255
+    },
+    {
+      "at": "line:1:start",
+      "do": "recap",
+      "sceneId": 6,
+      "atSec": 113.3,
+      "atFrame": 3399,
+      "lineEndSec": 122.8,
+      "lineEndFrame": 3684
+    }
+  ],
+  "voiceIntervals": [],
+  "sfxTracks": [],
+  "rainAudio": null,
+  "bgmAudio": null
+}
