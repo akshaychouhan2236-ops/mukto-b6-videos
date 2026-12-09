@@ -29,7 +29,7 @@ jobs:
           fc-cache -fv
           pip install --break-system-packages openai requests
 
-     - name: Generate Bangla Script & Voiceover via Radium Cloud (hal-2.0) + ElevenLabs
+      - name: Generate Bangla Script & Voiceover via Radium Cloud (hal-2.0) + ElevenLabs
         if: ${{ github.event_name == 'workflow_dispatch' || !hashFiles('public/story.json') }}
         env:
           RADIUM_API_KEY: ${{ secrets.RADIUM_API_KEY }}
@@ -106,7 +106,7 @@ jobs:
 
       - name: Render video with Remotion
         if: steps.check_pkg.outputs.exists == 'true'
-        run: npx remotion render Main out/video.mp4 --concurrency=3
+        run: npx remotion render Main out/video.mp4 --concurrency=2
 
       - name: Upload rendered MP4
         if: steps.check_pkg.outputs.exists == 'true'
