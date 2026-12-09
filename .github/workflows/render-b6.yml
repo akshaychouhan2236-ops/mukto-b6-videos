@@ -23,8 +23,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg and Bengali fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-bengali
+          fc-cache -fv
 
       - name: Install Node dependencies
         run: npm install
@@ -37,17 +40,15 @@ jobs:
           RADIUM_API_KEY: ${{ secrets.RADIUM_API_KEY }}
         run: python scripts/generate_story.py
 
-      - name: Generate Bangla voiceover
+      - name: Generate per-scene Bangla voiceovers and sync durations
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: python scripts/generate_voiceover.py
 
-      - name: Verify public assets
+      - name: Verify synced assets
         run: |
-          mkdir -p public/audio
-          test -f public/audio/narration.mp3
-          ls -lh public/audio/narration.mp3
+          ls -lh public/story.json public/audio/
 
       - name: Render 1080p 30fps video with Remotion
         env:
