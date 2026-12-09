@@ -215,8 +215,6 @@ export const RobotStory: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "#F5F1E8", fontFamily: "Noto Sans Bengali, sans-serif" }}>
-      {/* Title card occupies the first `titleFrames` */}
-      {frame < timeline.titleFrames && <TitleCard title={timeline.title} durationInFrames={timeline.titleFrames} />}
 
       {/* ---- VOICE MODE AUDIO ---- */}
       {timeline.mode === "voice" && (
@@ -252,7 +250,13 @@ export const RobotStory: React.FC = () => {
       )}
 
       {/* ---- gentle camera drift (1.0 -> 1.03), pivot at centre ---- */}
-      <AbsoluteFill style={{ transform: `scale(${camScale})`, transformOrigin: "center center" }}>
+      <AbsoluteFill
+        style={{
+          transform: `scale(${camScale})`,
+          transformOrigin: "center center",
+          opacity: frame < timeline.titleFrames ? 0 : 1,
+        }}
+      >
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
             <LivingRoom isRaining={isRaining} isGoldenHour={isGoldenHour} frame={frame} />
 
@@ -326,6 +330,11 @@ export const RobotStory: React.FC = () => {
 
       <ConceptBadges badges={badgeSpecs} recap={isRecap} recapFrame={recapEvent?.atFrame ?? 0} />
       <Captions line={activeLine} frame={frame} />
+
+      {/* Title card sits ON TOP of the scene for the first `titleFrames` */}
+      {frame < timeline.titleFrames && (
+        <TitleCard title={timeline.title} durationInFrames={timeline.titleFrames} />
+      )}
     </AbsoluteFill>
   );
 };
