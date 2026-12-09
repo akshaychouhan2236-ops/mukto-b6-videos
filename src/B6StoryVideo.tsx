@@ -1,14 +1,15 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   AbsoluteFill,
   Audio,
+  continueRender,
+  delayRender,
   interpolate,
   Sequence,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import storyData from "../public/story.json";
 
 interface SceneItem {
   durationSec?: number;
@@ -16,14 +17,57 @@ interface SceneItem {
   mood?: string;
 }
 
+interface StoryPayload {
+  narration?: string;
+  scenes?: SceneItem[];
+}
+
+const FALLBACK_STORY: StoryPayload = {
+  narration: "বাবার সিক্রেট মিশন শুরু!",
+  scenes: [
+    { durationSec: 20, caption: "রুমকি ঘুমিয়ে পড়েছে, মুক্তোর সিক্রেট মিশন শুরু!", mood: "funny" },
+    { durationSec: 20, caption: "১.৫ বছরের মেয়েকে শান্ত রাখতে গিয়ে মজার কাণ্ড!", mood: "cute" },
+    { durationSec: 20, caption: "শেষে মেয়ে বাবার কাঁধে ঘুমিয়ে পড়ল—মিশন সফল!", mood: "warm" },
+  ],
+};
+
 export const B6StoryVideo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const [handle] = useState(() => delayRender("Loading story.json"));
+  const [storyData, setStoryData] = useState<StoryPayload>(FALLBACK_STORY);
+
+  useEffect(() => {
+    let active = true;
+    fetch(staticFile("story.json"))
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("story.json not found");
+        }
+        return res.json();
+      })
+      .then((data: StoryPayload) => {
+        if (active && data) {
+          setStoryData(data);
+        }
+        continueRender(handle);
+      })
+      .catch(() => {
+        if (active) {
+          setStoryData(FALLBACK_STORY);
+        }
+        continueRender(handle);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [handle]);
 
   const scenes: SceneItem[] =
     Array.isArray(storyData?.scenes) && storyData.scenes.length > 0
       ? storyData.scenes
-      : [{ durationSec: 60, caption: "বাবার সিক্রেট মিশন", mood: "funny" }];
+      : FALLBACK_STORY.scenes!;
 
   const bounce = Math.sin(frame * 0.15) * 10;
   const tilt = Math.sin(frame * 0.08) * 3;
@@ -114,10 +158,8 @@ export const B6StoryVideo: React.FC = () => {
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              position: "relative",
             }}
           >
-            {/* Glasses */}
             <div style={{ display: "flex", gap: 10, marginTop: -10 }}>
               <div
                 style={{
@@ -138,7 +180,6 @@ export const B6StoryVideo: React.FC = () => {
                 }}
               />
             </div>
-            {/* Expression */}
             <div style={{ fontSize: 34, marginTop: 12 }}>😅</div>
           </div>
           <div
