@@ -1,65 +1,57 @@
-name: Render B6 Video
+name: Render B6 Story Video
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
-  workflow_dispatch:
-    inputs:
-      story_topic:
-        description: "Bangla story topic (leave default for Mukto, Rumky & Baby story)"
-        required: false
-        default: "বাবার সিক্রেট মিশন — রুমকির দুপুরের ঘুমে ১.৫ বছরের মেয়েকে শান্ত রাখার মজার ও আবেগঘন গল্প"
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "20"
+          cache: "npm"
 
-      - name: Install Bangla fonts, Python packages & Chromium deps
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-core fonts-beng libnss3 libgbm1 libasound2t64 python3-pip
-          fc-cache -fv
-          pip install --break-system-packages openai requests
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-      - name: Generate Bangla Script & ElevenLabs Voiceover
-        if: ${{ github.event_name == 'workflow_dispatch' || !hashFiles('public/story.json') }}
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install openai
+
+      - name: Generate Bangla story script
         env:
           RADIUM_API_KEY: ${{ secrets.RADIUM_API_KEY }}
+        run: python scripts/generate_story.py
+
+      - name: Generate Bangla voiceover
+        env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          STORY_TOPIC: ${{ github.event.inputs.story_topic }}
-        run: python3 scripts/generate_story.py
+        run: python scripts/generate_voiceover.py
 
-      - name: Check if Remotion project exists
-        id: check_pkg
-        run: |
-          if [ -f "package.json" ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-          fi
+      - name: Render 1080p 30fps video with Remotion
+        env:
+          NODE_OPTIONS: "--max-old-space-size=3072"
+        run: npx remotion render src/index.ts B6StoryVideo out/video.mp4 --concurrency=2 --gl=swiftshader
 
-      - name: Install dependencies
-        if: steps.check_pkg.outputs.exists == 'true'
-        run: npm install
-
-      - name: Render video with Remotion
-        if: steps.check_pkg.outputs.exists == 'true'
-        run: npx remotion render Main out/video.mp4 --concurrency=2
-
-      - name: Upload rendered MP4
-        if: steps.check_pkg.outputs.exists == 'true'
+      - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
         with:
           name: b6-rendered-video
           path: out/video.mp4
-          retention-days: 14
+          if-no-files-found: error
