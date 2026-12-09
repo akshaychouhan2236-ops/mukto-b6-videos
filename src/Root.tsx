@@ -3,81 +3,70 @@ import { Composition, staticFile } from "remotion";
 import { B6StoryVideo, StoryData } from "./B6StoryVideo";
 
 export const DEFAULT_STORY: StoryData = {
-  title: "মুক্তোর ড্রামাটিক সকাল আর ছোট্ট মেয়ের কাণ্ড",
+  title: "মুক্তোর চশমা রহস্য আর ছোট্ট মেয়ের কাণ্ড",
+  style: "B1_minimal_line_art",
   fps: 30,
-  total_frames: 1800,
+  total_frames: 1080,
   scenes: [
     {
       id: 1,
-      duration_sec: 10,
-      setting: "living_room",
-      camera: "follow_walk",
+      acting_beat: "search_glasses",
+      prop: "glasses_on_head",
       emotion: "dramatic",
-      mukto_action: "walk_dramatic",
-      rumky_action: "calm_smile",
-      baby_action: "crawl_play",
-      narration_bn: "সকাল হতেই মুক্তো ভাই একদম নাটকীয় ভঙ্গিতে হাঁটা শুরু করল, যেন আজ বিশাল কোনো অভিযান আছে!",
-      subtitle_bn: "সকাল হতেই মুক্তোর নাটকীয় হাঁটা শুরু!",
+      narration_bn: "সকালবেলা ঘুম থেকে উঠেই মুক্তো হন্যে হয়ে সারা ঘরে নিজের চশমা খুঁজতে লাগল, অথচ চশমাটা তার কপালেই ছিল!",
+      subtitle_bn: "কপালে চশমা রেখেই মুক্তোর চশমা খোঁজা!",
+      duration_sec: 6,
+      duration_frames: 180,
     },
     {
       id: 2,
-      duration_sec: 10,
-      setting: "living_room",
-      camera: "zoom_in",
+      acting_beat: "toy_steal",
+      prop: "toy_ball",
       emotion: "mischievous",
-      mukto_action: "search_glasses",
-      rumky_action: "gentle_laugh",
-      baby_action: "waddle_run",
-      narration_bn: "চশমা খুঁজতে খুঁজতে মুক্তো যখন ব্যস্ত, ছোট্ট মেয়েটি তখন চুপিচুপি খেলনা নিয়ে দৌড় দিল!",
-      subtitle_bn: "চশমা খুঁজতে গিয়ে ছোট্ট মেয়ের দৌড়!",
+      narration_bn: "এই সুযোগে ছোট্ট মেয়েটি চুপিচুপি এসে বাবার চায়ের কাপের পাশ থেকে রঙিন বলটা নিয়ে খিলখিল করে পালিয়ে গেল।",
+      subtitle_bn: "ছোট্ট মেয়ের দুষ্টুমি আর বল নিয়ে দৌড়!",
+      duration_sec: 6,
+      duration_frames: 180,
     },
     {
       id: 3,
-      duration_sec: 10,
-      setting: "garden",
-      camera: "pan_right",
-      emotion: "playful",
-      mukto_action: "chase_walk",
-      rumky_action: "stroll_wave",
-      baby_action: "waddle_run",
-      narration_bn: "বারান্দা পেরিয়ে উঠোনে যেতেই মুক্তো পিছু নিল, আর রুমকি মিষ্টি হেসে হাত নাড়তে নাড়তে এগিয়ে এল।",
-      subtitle_bn: "উঠোনে ধাওয়া আর রুমকির মিষ্টি হাসি!",
+      acting_beat: "dramatic_shock",
+      prop: "coffee_mug",
+      emotion: "surprised",
+      narration_bn: "হঠাৎ পায়ের কাছে খেলনা দেখে মুক্তো এমন নাটকীয়ভাবে চমকে উঠল, যেন ঘরের ভেতর বাঘ ঢুকে পড়েছে!",
+      subtitle_bn: "খেলনা দেখে মুক্তোর নাটকীয় চিৎকার!",
+      duration_sec: 6,
+      duration_frames: 180,
     },
     {
       id: 4,
-      duration_sec: 10,
-      setting: "garden",
-      camera: "dramatic_shake",
-      emotion: "surprised",
-      mukto_action: "dramatic_gasp",
-      rumky_action: "calm_smile",
-      baby_action: "hop_joy",
-      narration_bn: "হঠাৎ ছোট্ট মেয়েটি এমন এক কাণ্ড ঘটাল যে মুক্তোর চশমা প্রায় নাকের ডগা থেকে পড়ে যাওয়ার জোগাড়!",
-      subtitle_bn: "ছোট্ট মেয়ের কাণ্ডে মুক্তোর চক্ষু চড়কগাছ!",
+      acting_beat: "rumky_points",
+      prop: "tea_cup",
+      emotion: "warm",
+      narration_bn: "রুমকি শান্তভাবে হাসতে হাসতে আঙুল তুলে দেখিয়ে দিল, ওগো তোমার চশমা তো তোমার কপালের ওপরেই বসে আছে!",
+      subtitle_bn: "রুমকির মিষ্টি হাসি: চশমা তো কপালেই!",
+      duration_sec: 6,
+      duration_frames: 180,
     },
     {
       id: 5,
-      duration_sec: 10,
-      setting: "living_room",
-      camera: "wide",
-      emotion: "warm",
-      mukto_action: "walk_happy",
-      rumky_action: "stroll_wave",
-      baby_action: "hop_joy",
-      narration_bn: "রুমকির শান্ত আর মমতাময় হাসিতে পুরো ঘরের পরিবেশ মুহূর্তেই হালকা আর আনন্দে ভরে উঠল।",
-      subtitle_bn: "রুমকির মমতায় হাসিখুশি পরিবেশ!",
+      acting_beat: "peekaboo_play",
+      prop: "couch_peek",
+      emotion: "playful",
+      narration_bn: "ততক্ষণে ছোট্ট মেয়েটি সোফার আড়াল থেকে উঁকি দিয়ে বাবার দিকে তাকিয়ে মিষ্টি করে হাততালি দিতে লাগল।",
+      subtitle_bn: "সোফার আড়াল থেকে ছোট্ট মেয়ের উঁকি!",
+      duration_sec: 6,
+      duration_frames: 180,
     },
     {
       id: 6,
-      duration_sec: 10,
-      setting: "living_room",
-      camera: "zoom_in",
+      acting_beat: "family_hug",
+      prop: "hearts",
       emotion: "loving",
-      mukto_action: "hug_pose",
-      rumky_action: "hug_pose",
-      baby_action: "hop_joy",
-      narration_bn: "দিনশেষে মুক্তো, রুমকি আর ছোট্ট মেয়ের এই খুনসুটি আর ভালোবাসাই পরিবারের সবচেয়ে বড় প্রাপ্তি।",
-      subtitle_bn: "খুনসুটি আর ভালোবাসায় ভরা পরিবার।",
+      narration_bn: "সব নাটক ভুলে মুক্তো হেসে ফেলল, আর রুমকি ও ছোট্ট মেয়েকে জড়িয়ে ধরে শুরু হলো তাদের সুন্দর সকাল।",
+      subtitle_bn: "হাসি আর ভালোবাসায় ভরা মিষ্টি সকাল।",
+      duration_sec: 6,
+      duration_frames: 180,
     },
   ],
 };
@@ -88,13 +77,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="B6StoryVideo"
         component={B6StoryVideo}
-        durationInFrames={1800}
+        durationInFrames={1080}
         fps={30}
         width={1920}
         height={1080}
         defaultProps={{
           story: DEFAULT_STORY,
-          audioSrc: staticFile("audio/narration.mp3"),
         }}
         calculateMetadata={async ({ props }) => {
           try {
@@ -102,27 +90,26 @@ export const RemotionRoot: React.FC = () => {
             if (res.ok) {
               const loaded = (await res.json()) as StoryData;
               if (loaded?.scenes?.length) {
+                const total =
+                  loaded.total_frames ||
+                  loaded.scenes.reduce((acc, s) => acc + (s.duration_frames || 180), 0);
                 return {
-                  durationInFrames: loaded.total_frames || 1800,
+                  durationInFrames: total,
                   fps: loaded.fps || 30,
                   props: {
                     ...props,
                     story: loaded,
-                    audioSrc: staticFile("audio/narration.mp3"),
                   },
                 };
               }
             }
           } catch {
-            // Keep default props if fetch fails during static bundle evaluation
+            // Fallback to default story
           }
           return {
-            durationInFrames: 1800,
+            durationInFrames: 1080,
             fps: 30,
-            props: {
-              ...props,
-              audioSrc: staticFile("audio/narration.mp3"),
-            },
+            props,
           };
         }}
       />
