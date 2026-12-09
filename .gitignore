@@ -1,0 +1,5 @@
+.env
+public/audio/robot-story/
+out/*.tmp*
+.cache/
+node_modules/

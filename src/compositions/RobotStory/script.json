@@ -1,0 +1,103 @@
+{
+  "title": "রুহির রোবট আর জাদুর নির্দেশ",
+  "title_dur": 2.0,
+  "max_seconds": 135,
+  "pause_between_speakers": 0.3,
+  "grid": { "cols": 5, "rows": 3, "start": [0, 0], "facing": "right", "goal": [4, 2] },
+  "speakers": {
+    "NARRATOR": { "tag": "মুক্ত", "color": "#1F3A93" },
+    "RUMKY": { "tag": "রুমকি", "color": "#0E9AA7" },
+    "RUSMY": { "tag": "রুসমি", "color": "#7B4FBF" },
+    "RUHI": { "tag": "রুহি", "color": "#E85D9B" },
+    "MEHEK": { "tag": "মেহেক", "color": "#F2B705" }
+  },
+  "scenes": [
+    {
+      "id": 1, "pad": 1.0,
+      "visual": "Rainy Friday afternoon in a Dhaka apartment living room: rain on the window, family on the sofa and floor cushions, Mehek pointing at a small robot.",
+      "lines": [
+        { "speaker": "NARRATOR", "dur": 6.0, "text": "শুক্রবারের বৃষ্টির দুপুর। বাইরে যাওয়া বন্ধ, তাই আমরা সবাই বসার ঘরে।" },
+        { "speaker": "RUSMY", "dur": 5.0, "text": "আজ আমরা একটা মজার খেলা খেলব। কম্পিউটারের মতো ভাবার খেলা!" },
+        { "speaker": "MEHEK", "dur": 2.0, "text": "রোবট!" }
+      ],
+      "events": []
+    },
+    {
+      "id": 2, "pad": 1.0,
+      "visual": "Rusmy has taped a grid on the floor; the robot sits in one corner, a cupcake in the opposite corner. Ruhi stands over the robot.",
+      "lines": [
+        { "speaker": "NARRATOR", "dur": 7.0, "text": "রুসমি মেঝেতে টেপ দিয়ে একটা ছক বানাল। এক কোণায় ছোট্ট রোবট, অন্য কোণায় একটা কাপকেক।" },
+        { "speaker": "RUSMY", "dur": 4.0, "text": "রুহি, রোবটকে কেকের কাছে পাঠাতে পারবে?" },
+        { "speaker": "RUHI", "dur": 3.5, "text": "খুব সোজা! রোবট, যাও!" },
+        { "speaker": "NARRATOR", "dur": 2.5, "text": "কিন্তু রোবট নড়লই না।" },
+        { "speaker": "RUSMY", "dur": 7.0, "text": "কম্পিউটার নিজে নিজে বুঝে নিতে পারে না। তাকে ধাপে ধাপে বলতে হয়, ঠিক যেমন রান্নার রেসিপি।" }
+      ],
+      "events": [
+        { "at": "line:3:end", "do": "idle_beep" },
+        { "at": "line:4:start", "do": "shrug" },
+        { "at": "line:5:start", "do": "badge", "label": "ধাপে ধাপে", "icon": "stairs" }
+      ]
+    },
+    {
+      "id": 3, "pad": 1.0,
+      "visual": "Ruhi types commands on a tablet; the code panel slides in; the robot walks five steps along the bottom row and bumps into the wall.",
+      "lines": [
+        { "speaker": "NARRATOR", "dur": 6.5, "text": "এবার রুহি ট্যাবলেটে নির্দেশ সাজাল: সামনে, সামনে, সামনে, সামনে, সামনে।" },
+        { "speaker": "MEHEK", "dur": 2.0, "text": "আবার!" },
+        { "speaker": "NARRATOR", "dur": 5.0, "text": "রোবট পাঁচ ধাপ এগিয়ে দেয়ালে ঠক করে ধাক্কা খেল।" },
+        { "speaker": "RUHI", "dur": 3.5, "text": "ইশ! কেক তো ওপরে ছিল!" },
+        { "speaker": "RUSMY", "dur": 7.0, "text": "ভয় নেই। কোডে ভুলকে বলে বাগ, আর ভুল খুঁজে ঠিক করার নাম ডিবাগ।" },
+        { "speaker": "RUHI", "dur": 3.5, "text": "আমি বাঁয়ে ঘুরতে ভুলে গেছি!" }
+      ],
+      "events": [
+        { "at": "line:1:start", "do": "code", "lines": ["forward()", "forward()", "forward()", "forward()", "forward()"] },
+        { "at": "line:3:start", "do": "run", "moves": ["F", "F", "F", "F", "F"], "bump": true },
+        { "at": "line:5:start", "do": "bug", "label": "BUG", "lines": [5] },
+        { "at": "line:5:start", "do": "badge", "label": "ডিবাগ", "icon": "bug" }
+      ]
+    },
+    {
+      "id": 4, "pad": 1.0,
+      "visual": "Corrected code; the robot walks four cells, turns left, walks two cells and reaches the cupcake. The code folds into a loop. Ruhi cheers.",
+      "lines": [
+        { "speaker": "NARRATOR", "dur": 6.0, "text": "এবার নির্দেশ হলো: চার ধাপ সামনে, বাঁয়ে ঘোরো, দুই ধাপ সামনে।" },
+        { "speaker": "NARRATOR", "dur": 4.5, "text": "রোবট ঠিকঠাক চলল, আর কেকের কাছে পৌঁছে গেল!" },
+        { "speaker": "RUHI", "dur": 3.0, "text": "হুররে! আমি পেরেছি!" },
+        { "speaker": "RUSMY", "dur": 8.5, "text": "এবার একটা জাদু দেখো। একই কাজ বারবার করতে হলে লিখতে হয়, চার বার করো, সামনে। একে বলে লুপ।" },
+        { "speaker": "MEHEK", "dur": 2.0, "text": "ওয়াও!" }
+      ],
+      "events": [
+        { "at": "line:1:start", "do": "fix", "label": "FIXED" },
+        { "at": "line:1:start", "do": "code", "lines": ["forward()", "forward()", "forward()", "forward()", "turn_left()", "forward()", "forward()"] },
+        { "at": "line:2:start", "do": "run", "moves": ["F", "F", "F", "F", "L", "F", "F"], "bump": false },
+        { "at": "line:3:start", "do": "sparkle" },
+        { "at": "line:4:start", "do": "loop_refactor", "lines": ["repeat(4):", "    forward()", "turn_left()", "repeat(2):", "    forward()"] },
+        { "at": "line:4:start", "do": "badge", "label": "লুপ", "icon": "loop" }
+      ]
+    },
+    {
+      "id": 5, "pad": 1.0,
+      "visual": "Mehek taps a big button on the tablet with her tiny finger; the robot dances; everyone laughs.",
+      "lines": [
+        { "speaker": "NARRATOR", "dur": 6.5, "text": "এরপর মেহেকের পালা। সে ট্যাবলেটে আঙুল দিয়ে একটা বোতাম চেপে দিল।" },
+        { "speaker": "MEHEK", "dur": 3.0, "text": "রোবট! কেক!" },
+        { "speaker": "RUMKY", "dur": 3.5, "text": "বাহ! আমাদের ছোট্ট মেহেকও প্রোগ্রামার!" }
+      ],
+      "events": [
+        { "at": "line:2:start", "do": "dance" }
+      ]
+    },
+    {
+      "id": 6, "pad": 1.5,
+      "visual": "Rain stops, golden light through the window; the three badges return together; final wide shot of the family around the robot and cupcake.",
+      "lines": [
+        { "speaker": "NARRATOR", "dur": 9.5, "text": "আজ আমরা তিনটা জিনিস শিখলাম। এক, ধাপে ধাপে নির্দেশ। দুই, ভুল পেলে ডিবাগ। তিন, বারবার করার কাজে লুপ।" },
+        { "speaker": "RUHI", "dur": 3.0, "text": "আমি বড় হয়ে প্রোগ্রামার হব!" },
+        { "speaker": "NARRATOR", "dur": 4.0, "text": "বৃষ্টি থামল, কিন্তু আমাদের খেলা থামল না।" }
+      ],
+      "events": [
+        { "at": "line:1:start", "do": "recap" }
+      ]
+    }
+  ]
+}
