@@ -1,505 +1,673 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   AbsoluteFill,
   Audio,
-  continueRender,
-  delayRender,
-  interpolate,
   Sequence,
-  staticFile,
+  interpolate,
+  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 
-interface SceneItem {
-  durationSec?: number;
-  caption?: string;
-  bubble?: string;
-  mood?: string;
+export interface SceneItem {
+  id: number;
+  duration_sec: number;
+  setting: "living_room" | "garden" | string;
+  camera: "follow_walk" | "zoom_in" | "pan_right" | "dramatic_shake" | "wide" | string;
+  emotion: "dramatic" | "mischievous" | "playful" | "surprised" | "warm" | "loving" | string;
+  mukto_action: string;
+  rumky_action: string;
+  baby_action: string;
+  narration_bn: string;
+  subtitle_bn: string;
 }
 
-interface StoryPayload {
-  title?: string;
-  narration?: string;
-  scenes?: SceneItem[];
+export interface StoryData {
+  title: string;
+  fps: number;
+  total_frames: number;
+  scenes: SceneItem[];
 }
 
-const FALLBACK_STORY: StoryPayload = {
-  title: "বাবার সিক্রেট মিশন",
-  narration:
-    "দুপুরের মিষ্টি রোদে রুমকি ঘুমিয়ে পড়েছে। মুক্তো চশমা ঠিক করে নিঃশব্দে দেড় বছরের মেয়েকে সামলানোর সিক্রেট মিশন শুরু করল!",
-  scenes: [
-    {
-      durationSec: 12,
-      caption: "রুমকি ঘুমিয়ে পড়েছে—মুক্তোর চশমা ঠিক করে সিক্রেট মিশন শুরু!",
-      bubble: "শশ... কেউ শব্দ করবে না!",
-      mood: "stealth",
-    },
-    {
-      durationSec: 14,
-      caption: "চুপচাপ খেলনা দিতে গিয়ে চামচ পড়ে ঠং শব্দ আর খিলখিল হাসি!",
-      bubble: "ওহ নো! ধরা পড়লাম নাকি?",
-      mood: "chaos",
-    },
-    {
-      durationSec: 14,
-      caption: "ছোট্ট মেয়ে বাবার চশমা টেনে নিয়ে নিজের চোখে বসিয়ে দিল!",
-      bubble: "বাবা, এখন আমি বস!",
-      mood: "funny",
-    },
-    {
-      durationSec: 20,
-      caption: "শেষে মেয়ে বাবার কাঁধে ঘুমিয়ে পড়ল, আর রুমকি হাসিমুখে তাকিয়ে রইল।",
-      bubble: "মিশন কমপ্লিটেড ❤️",
-      mood: "wholesome",
-    },
-  ],
-};
+export interface B6StoryVideoProps {
+  story: StoryData;
+  audioSrc?: string;
+}
 
-const MuktoCharacter: React.FC<{ mood: string; frame: number }> = ({ mood, frame }) => {
-  const bob = Math.sin(frame * 0.14) * 7;
-  const isChaos = mood === "chaos";
-  const isWarm = mood === "wholesome";
+const BackgroundLayer: React.FC<{
+  setting: string;
+  sceneFrame: number;
+  cameraPanX: number;
+}> = ({ setting, sceneFrame, cameraPanX }) => {
+  const cloudShift = ((sceneFrame * 1.4) % 2400) - 300;
+  const swayAngle = Math.sin(sceneFrame * 0.08) * 3.5;
+  const isGarden = setting === "garden";
 
   return (
-    <div
+    <svg
+      width={1920}
+      height={1080}
+      viewBox="0 0 1920 1080"
       style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        transform: `translateY(${bob}px)`,
+        position: "absolute",
+        inset: 0,
+        transform: `translateX(${-cameraPanX * 0.25}px)`,
       }}
     >
-      <svg width="260" height="330" viewBox="0 0 260 330">
-        {/* Torso / Shirt */}
-        <path
-          d="M52 215 Q130 190 208 215 L224 320 L36 320 Z"
-          fill={isWarm ? "#1d4ed8" : "#1e293b"}
-          stroke="#0f172a"
-          strokeWidth="5"
-        />
-        {/* Collar & T-shirt inner */}
-        <path
-          d="M95 206 L130 258 L165 206 Z"
-          fill="#f8fafc"
-          stroke="#0f172a"
-          strokeWidth="4"
-        />
-        {/* Neck */}
-        <rect
-          x="108"
-          y="172"
-          width="44"
-          height="42"
-          rx="14"
-          fill="#f2c49b"
-          stroke="#0f172a"
-          strokeWidth="4"
-        />
-        {/* Ears */}
-        <ellipse cx="66" cy="128" rx="13" ry="20" fill="#e8b387" stroke="#0f172a" strokeWidth="4" />
-        <ellipse cx="194" cy="128" rx="13" ry="20" fill="#e8b387" stroke="#0f172a" strokeWidth="4" />
-        {/* Head */}
-        <path
-          d="M72 115 C72 62, 188 62, 188 115 C188 166, 162 186, 130 186 C98 186, 72 166, 72 115 Z"
-          fill="#f5cba7"
-          stroke="#0f172a"
-          strokeWidth="5"
-        />
-        {/* Stylish Hair */}
-        <path
-          d="M68 112 C64 52, 135 34, 192 66 C198 82, 192 102, 185 108 C176 82, 152 72, 128 76 C104 80, 86 92, 76 116 Z"
-          fill="#1e1b4b"
-          stroke="#0f172a"
-          strokeWidth="4"
-        />
-        {/* Eyebrows */}
-        <path
-          d={isChaos ? "M84 102 L116 94" : "M84 98 L116 102"}
-          stroke="#1e1b4b"
-          strokeWidth="5"
+      {isGarden ? (
+        <>
+          {/* Sky & Sun */}
+          <rect x={0} y={0} width={1920} height={740} fill="#87CEFA" />
+          <circle cx={1620} cy={170} r={85} fill="#FFD54F" />
+          <circle
+            cx={1620}
+            cy={170}
+            r={105 + Math.sin(sceneFrame * 0.1) * 8}
+            fill="#FFF59D"
+            opacity={0.45}
+          />
+
+          {/* Moving Clouds */}
+          <g transform={`translate(${cloudShift}, 110)`}>
+            <ellipse cx={0} cy={0} rx={95} ry={38} fill="#FFFFFF" opacity={0.9} />
+            <ellipse cx={-55} cy={12} rx={65} ry={28} fill="#FFFFFF" opacity={0.9} />
+            <ellipse cx={60} cy={10} rx={70} ry={30} fill="#FFFFFF" opacity={0.9} />
+          </g>
+          <g transform={`translate(${(cloudShift + 850) % 2100}, 185)`}>
+            <ellipse cx={0} cy={0} rx={80} ry={32} fill="#FFFFFF" opacity={0.85} />
+            <ellipse cx={-45} cy={10} rx={52} ry={24} fill="#FFFFFF" opacity={0.85} />
+            <ellipse cx={48} cy={8} rx={58} ry={26} fill="#FFFFFF" opacity={0.85} />
+          </g>
+
+          {/* Distant Hills */}
+          <path d="M0 620 Q480 430 980 610 T1920 560 L1920 750 L0 750 Z" fill="#7CB342" />
+
+          {/* Swaying Garden Trees */}
+          <g transform={`translate(260, 720) rotate(${swayAngle}, 0, -180)`}>
+            <rect x={-18} y={-220} width={36} height={220} rx={10} fill="#6D4C41" />
+            <circle cx={0} cy={-260} r={105} fill="#43A047" />
+            <circle cx={-75} cy={-215} r={78} fill="#4CAF50" />
+            <circle cx={75} cy={-215} r={78} fill="#4CAF50" />
+          </g>
+          <g transform={`translate(1660, 720) rotate(${-swayAngle}, 0, -180)`}>
+            <rect x={-18} y={-220} width={36} height={220} rx={10} fill="#6D4C41" />
+            <circle cx={0} cy={-260} r={105} fill="#43A047" />
+            <circle cx={-75} cy={-215} r={78} fill="#4CAF50" />
+            <circle cx={75} cy={-215} r={78} fill="#4CAF50" />
+          </g>
+
+          {/* Ground / Lawn */}
+          <rect x={0} y={720} width={1920} height={360} fill="#66BB6A" />
+          <line x1={0} y1={720} x2={1920} y2={720} stroke="#388E3C" strokeWidth={6} />
+        </>
+      ) : (
+        <>
+          {/* Cozy Living Room Wall */}
+          <rect x={0} y={0} width={1920} height={740} fill="#FFF8E7" />
+          {/* Window */}
+          <rect x={220} y={120} width={360} height={320} rx={18} fill="#B3E5FC" stroke="#8D6E63" strokeWidth={14} />
+          <line x1={400} y1={120} x2={400} y2={440} stroke="#8D6E63" strokeWidth={10} />
+          <line x1={220} y1={280} x2={580} y2={280} stroke="#8D6E63" strokeWidth={10} />
+
+          {/* Framed Wall Picture */}
+          <rect x={1280} y={140} width={280} height={210} rx={12} fill="#FFE082" stroke="#5D4037" strokeWidth={12} />
+          <circle cx={1420} cy={245} r={55} fill="#FF8A65" />
+
+          {/* Floor */}
+          <rect x={0} y={740} width={1920} height={340} fill="#E6C29F" />
+          <line x1={0} y1={740} x2={1920} y2={740} stroke="#A1887F" strokeWidth={6} />
+          {/* Rug */}
+          <ellipse cx={960} cy={835} rx={640} ry={52} fill="#FFCCBC" opacity={0.75} />
+        </>
+      )}
+    </svg>
+  );
+};
+
+interface CharacterRigProps {
+  role: "mukto" | "rumky" | "baby";
+  x: number;
+  y: number;
+  scale?: number;
+  action: string;
+  emotion: string;
+  sceneFrame: number;
+  facing?: 1 | -1;
+}
+
+const CharacterRig: React.FC<CharacterRigProps> = ({
+  role,
+  x,
+  y,
+  scale = 1,
+  action,
+  emotion,
+  sceneFrame,
+  facing = 1,
+}) => {
+  const isWalking =
+    action.includes("walk") ||
+    action.includes("run") ||
+    action.includes("chase") ||
+    action.includes("stroll") ||
+    action.includes("crawl");
+
+  const strideFreq =
+    action === "waddle_run" || action === "chase_walk"
+      ? 0.42
+      : isWalking
+      ? 0.25
+      : 0.1;
+
+  const phase = sceneFrame * strideFreq;
+  const legSwing = isWalking ? Math.sin(phase) * 34 : Math.sin(sceneFrame * 0.08) * 5;
+  const armSwing = isWalking ? -Math.sin(phase) * 32 : Math.sin(sceneFrame * 0.12) * 14;
+  const bodyBob =
+    action === "hop_joy"
+      ? -Math.abs(Math.sin(sceneFrame * 0.28)) * 34
+      : isWalking
+      ? -Math.abs(Math.cos(phase)) * 12
+      : Math.sin(sceneFrame * 0.12) * 5;
+
+  const tilt =
+    action === "walk_dramatic"
+      ? Math.sin(phase) * 7 + 5
+      : action === "dramatic_gasp"
+      ? -8
+      : Math.sin(sceneFrame * 0.1) * 2.5;
+
+  // Periodic eye blink every ~90 frames
+  const blinkCycle = sceneFrame % 96;
+  const isBlinking = blinkCycle >= 90 && blinkCycle <= 93;
+
+  // Mouth talk / expression animation
+  const mouthOpen = Math.abs(Math.sin(sceneFrame * 0.32)) * 9 + 2;
+
+  const isMukto = role === "mukto";
+  const isRumky = role === "rumky";
+
+  const shirtColor = isMukto ? "#1E88E5" : isRumky ? "#EC407A" : "#FFB300";
+  const pantsColor = isMukto ? "#263238" : isRumky ? "#880E4F" : "#FFF8E1";
+  const skinColor = "#FFCCBC";
+  const hairColor = isMukto ? "#212121" : isRumky ? "#3E2723" : "#4E342E";
+
+  const headRadius = role === "baby" ? 44 : 52;
+  const torsoHeight = role === "baby" ? 56 : 96;
+  const legLength = role === "baby" ? 36 : 82;
+
+  return (
+    <g
+      transform={`translate(${x}, ${y + bodyBob}) scale(${facing * scale}, ${scale}) rotate(${tilt})`}
+    >
+      {/* Ground Shadow */}
+      <ellipse
+        cx={0}
+        cy={torsoHeight + legLength - bodyBob * 0.7}
+        rx={role === "baby" ? 42 : 58}
+        ry={14}
+        fill="#000000"
+        opacity={0.18}
+      />
+
+      {/* Back Arm */}
+      <g
+        transform={`translate(0, 14) rotate(${
+          action === "hug_pose" ? -55 : armSwing
+        })`}
+      >
+        <line
+          x1={0}
+          y1={0}
+          x2={0}
+          y2={role === "baby" ? 38 : 66}
+          stroke={shirtColor}
+          strokeWidth={role === "baby" ? 14 : 18}
           strokeLinecap="round"
         />
-        <path
-          d={isChaos ? "M176 102 L144 94" : "M176 98 L144 102"}
-          stroke="#1e1b4b"
-          strokeWidth="5"
+        <circle
+          cx={0}
+          cy={role === "baby" ? 40 : 68}
+          r={role === "baby" ? 8 : 10}
+          fill={skinColor}
+        />
+      </g>
+
+      {/* Back Leg */}
+      <g transform={`translate(-8, ${torsoHeight}) rotate(${-legSwing})`}>
+        <line
+          x1={0}
+          y1={0}
+          x2={0}
+          y2={legLength}
+          stroke={pantsColor}
+          strokeWidth={role === "baby" ? 15 : 20}
           strokeLinecap="round"
         />
-        {/* Eyes behind glasses */}
-        <circle cx="101" cy="118" r="7" fill="#0f172a" />
-        <circle cx="103" cy="115" r="2.5" fill="#ffffff" />
-        <circle cx="159" cy="118" r="7" fill="#0f172a" />
-        <circle cx="161" cy="115" r="2.5" fill="#ffffff" />
-        {/* Glasses */}
+        <ellipse
+          cx={8}
+          cy={legLength + 4}
+          rx={16}
+          ry={8}
+          fill="#37474F"
+        />
+      </g>
+
+      {/* Torso */}
+      {isRumky ? (
+        <path
+          d={`M -28 0 L 28 0 L 42 ${torsoHeight + 16} L -42 ${torsoHeight + 16} Z`}
+          fill={shirtColor}
+          stroke="#212121"
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
+      ) : (
         <rect
-          x="78"
-          y="104"
-          width="46"
-          height="30"
-          rx="8"
-          fill="rgba(224, 242, 254, 0.35)"
-          stroke="#0f172a"
-          strokeWidth="4.5"
+          x={-26}
+          y={0}
+          width={52}
+          height={torsoHeight}
+          rx={18}
+          fill={shirtColor}
+          stroke="#212121"
+          strokeWidth={3}
         />
-        <rect
-          x="136"
-          y="104"
-          width="46"
-          height="30"
-          rx="8"
-          fill="rgba(224, 242, 254, 0.35)"
-          stroke="#0f172a"
-          strokeWidth="4.5"
+      )}
+
+      {/* Front Leg */}
+      <g transform={`translate(10, ${torsoHeight}) rotate(${legSwing})`}>
+        <line
+          x1={0}
+          y1={0}
+          x2={0}
+          y2={legLength}
+          stroke={pantsColor}
+          strokeWidth={role === "baby" ? 15 : 20}
+          strokeLinecap="round"
         />
-        <line x1="124" y1="118" x2="136" y2="118" stroke="#0f172a" strokeWidth="4.5" />
-        {/* Nose */}
-        <path d="M130 118 L125 140 L135 142" fill="none" stroke="#b47b56" strokeWidth="4" strokeLinecap="round" />
-        {/* Mouth / Expression */}
-        {isChaos ? (
-          <ellipse cx="130" cy="160" rx="14" ry="11" fill="#991b1b" stroke="#0f172a" strokeWidth="3.5" />
-        ) : isWarm ? (
-          <path d="M110 154 Q130 172 150 154" fill="none" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
-        ) : (
-          <path d="M112 157 Q130 166 148 154" fill="none" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
-        )}
-      </svg>
-      <div
-        style={{
-          marginTop: 6,
-          backgroundColor: "#1d4ed8",
-          color: "#ffffff",
-          padding: "7px 22px",
-          borderRadius: 999,
-          fontSize: 24,
-          fontWeight: 700,
-          border: "3px solid #0f172a",
-          boxShadow: "4px 4px 0px #0f172a",
-        }}
+        <ellipse
+          cx={8}
+          cy={legLength + 4}
+          rx={16}
+          ry={8}
+          fill="#263238"
+        />
+      </g>
+
+      {/* Front Arm (can wave or search glasses) */}
+      <g
+        transform={`translate(6, 16) rotate(${
+          action === "stroll_wave"
+            ? -115 + Math.sin(sceneFrame * 0.35) * 24
+            : action === "search_glasses"
+            ? -85 + Math.cos(sceneFrame * 0.25) * 20
+            : action === "hug_pose"
+            ? -45
+            : -armSwing
+        })`}
       >
-        মুক্তো (২৭ • বাবা)
-      </div>
-    </div>
-  );
-};
-
-const BabyGirlCharacter: React.FC<{ mood: string; frame: number }> = ({ mood, frame }) => {
-  const wiggle = Math.sin(frame * 0.22) * 6;
-  const isSleepy = mood === "wholesome";
-
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        transform: `translateY(${-wiggle * 0.7}px) rotate(${wiggle * 0.4}deg)`,
-      }}
-    >
-      <svg width="210" height="270" viewBox="0 0 210 270">
-        {/* Cute Romper */}
-        <path
-          d="M58 165 Q105 152 152 165 L164 255 L46 255 Z"
-          fill="#f472b6"
-          stroke="#0f172a"
-          strokeWidth="4.5"
+        <line
+          x1={0}
+          y1={0}
+          x2={0}
+          y2={role === "baby" ? 38 : 66}
+          stroke={shirtColor}
+          strokeWidth={role === "baby" ? 14 : 18}
+          strokeLinecap="round"
         />
-        <circle cx="105" cy="205" r="14" fill="#fff1f2" stroke="#0f172a" strokeWidth="3" />
-        {/* Twin cute hair puffs */}
-        <circle cx="44" cy="78" r="22" fill="#27272a" stroke="#0f172a" strokeWidth="4" />
-        <circle cx="166" cy="78" r="22" fill="#27272a" stroke="#0f172a" strokeWidth="4" />
-        {/* Head */}
-        <circle cx="105" cy="112" r="56" fill="#fde2cc" stroke="#0f172a" strokeWidth="4.5" />
-        {/* Cute bangs */}
-        <path
-          d="M54 96 Q80 68 105 92 Q130 68 156 96 Q142 56 105 56 Q68 56 54 96 Z"
-          fill="#27272a"
-          stroke="#0f172a"
-          strokeWidth="3.5"
+        <circle
+          cx={0}
+          cy={role === "baby" ? 40 : 68}
+          r={role === "baby" ? 8 : 10}
+          fill={skinColor}
         />
-        {/* Rosy cheeks */}
-        <ellipse cx="74" cy="124" rx="11" ry="7" fill="#fb7185" opacity="0.55" />
-        <ellipse cx="136" cy="124" rx="11" ry="7" fill="#fb7185" opacity="0.55" />
+      </g>
+
+      {/* Head Group */}
+      <g transform={`translate(0, ${-headRadius + 6})`}>
+        {/* Baby Pigtails */}
+        {role === "baby" && (
+          <>
+            <circle
+              cx={-42}
+              cy={-16}
+              r={16}
+              fill={hairColor}
+              transform={`rotate(${Math.sin(sceneFrame * 0.25) * 14}, -42, -16)`}
+            />
+            <circle
+              cx={42}
+              cy={-16}
+              r={16}
+              fill={hairColor}
+              transform={`rotate(${-Math.sin(sceneFrame * 0.25) * 14}, 42, -16)`}
+            />
+          </>
+        )}
+
+        {/* Rumky Long Hair Back */}
+        {isRumky && (
+          <path
+            d={`M -48 -10 Q -62 45 -44 82 L 44 82 Q 62 45 48 -10 Z`}
+            fill={hairColor}
+          />
+        )}
+
+        {/* Head Circle */}
+        <circle
+          cx={0}
+          cy={0}
+          r={headRadius}
+          fill={skinColor}
+          stroke="#212121"
+          strokeWidth={3.5}
+        />
+
+        {/* Hair Top */}
+        <path
+          d={`M ${-headRadius} -8 Q 0 ${-headRadius - 28} ${headRadius} -8 Q ${
+            headRadius - 10
+          } ${-headRadius + 14} 0 ${-headRadius + 10} Q ${-headRadius + 10} ${
+            -headRadius + 14
+          } ${-headRadius} -8 Z`}
+          fill={hairColor}
+        />
+
         {/* Eyes */}
-        {isSleepy ? (
+        {isBlinking ? (
           <>
-            <path d="M76 112 Q86 120 96 112" fill="none" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-            <path d="M114 112 Q124 120 134 112" fill="none" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
+            <line x1={-22} y1={-4} x2={-10} y2={-4} stroke="#212121" strokeWidth={3} />
+            <line x1={12} y1={-4} x2={24} y2={-4} stroke="#212121" strokeWidth={3} />
+          </>
+        ) : emotion === "surprised" && isMukto ? (
+          <>
+            <circle cx={-16} cy={-4} r={10} fill="#FFFFFF" stroke="#212121" strokeWidth={2.5} />
+            <circle cx={-16} cy={-4} r={4} fill="#212121" />
+            <circle cx={18} cy={-4} r={10} fill="#FFFFFF" stroke="#212121" strokeWidth={2.5} />
+            <circle cx={18} cy={-4} r={4} fill="#212121" />
           </>
         ) : (
           <>
-            <circle cx="86" cy="110" r="8" fill="#0f172a" />
-            <circle cx="89" cy="107" r="3" fill="#ffffff" />
-            <circle cx="124" cy="110" r="8" fill="#0f172a" />
-            <circle cx="127" cy="107" r="3" fill="#ffffff" />
+            <circle cx={-16} cy={-4} r={5.5} fill="#212121" />
+            <circle cx={18} cy={-4} r={5.5} fill="#212121" />
+            <circle cx={-14} cy={-6} r={2} fill="#FFFFFF" />
+            <circle cx={20} cy={-6} r={2} fill="#FFFFFF" />
           </>
         )}
-        {/* Cute smile */}
-        <path d="M95 132 Q105 143 115 132" fill="none" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-      </svg>
-      <div
-        style={{
-          marginTop: 6,
-          backgroundColor: "#db2777",
-          color: "#ffffff",
-          padding: "6px 18px",
-          borderRadius: 999,
-          fontSize: 22,
-          fontWeight: 700,
-          border: "3px solid #0f172a",
-          boxShadow: "4px 4px 0px #0f172a",
-        }}
-      >
-        ছোট্ট মেয়ে (১.৫ বছর)
-      </div>
-    </div>
-  );
-};
 
-const RumkyCharacter: React.FC<{ mood: string; frame: number }> = ({ mood, frame }) => {
-  const breathe = Math.sin(frame * 0.08) * 4;
-  const awakeAtEnd = mood === "wholesome";
+        {/* Mukto's Signature Glasses */}
+        {isMukto && (
+          <g
+            transform={`translate(${
+              action === "dramatic_gasp" ? Math.sin(sceneFrame * 0.5) * 4 : 0
+            }, ${action === "dramatic_gasp" ? 6 : 0})`}
+          >
+            <rect
+              x={-31}
+              y={-15}
+              width={28}
+              height={22}
+              rx={6}
+              fill="rgba(255,255,255,0.22)"
+              stroke="#111111"
+              strokeWidth={3.5}
+            />
+            <rect
+              x={5}
+              y={-15}
+              width={28}
+              height={22}
+              rx={6}
+              fill="rgba(255,255,255,0.22)"
+              stroke="#111111"
+              strokeWidth={3.5}
+            />
+            <line x1={-3} y1={-4} x2={5} y2={-4} stroke="#111111" strokeWidth={3.5} />
+          </g>
+        )}
 
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        transform: `translateY(${breathe}px)`,
-      }}
-    >
-      <svg width="240" height="310" viewBox="0 0 240 310">
-        {/* Flowing Hair Back */}
-        <path
-          d="M56 95 C44 165, 52 225, 68 250 L172 250 C188 225, 196 165, 184 95 Z"
-          fill="#311042"
-          stroke="#0f172a"
-          strokeWidth="4.5"
+        {/* Expressive Eyebrows */}
+        <line
+          x1={-25}
+          y1={emotion === "dramatic" || emotion === "surprised" ? -24 : -18}
+          x2={-8}
+          y2={emotion === "dramatic" ? -16 : -20}
+          stroke="#212121"
+          strokeWidth={3}
+          strokeLinecap="round"
         />
-        {/* Outfit */}
-        <path
-          d="M54 205 Q120 185 186 205 L202 300 L38 300 Z"
-          fill="#a855f7"
-          stroke="#0f172a"
-          strokeWidth="4.5"
+        <line
+          x1={10}
+          y1={emotion === "dramatic" ? -16 : -20}
+          x2={27}
+          y2={emotion === "dramatic" || emotion === "surprised" ? -24 : -18}
+          stroke="#212121"
+          strokeWidth={3}
+          strokeLinecap="round"
         />
-        {/* Head */}
-        <path
-          d="M68 112 C68 62, 172 62, 172 112 C172 162, 148 182, 120 182 C92 182, 68 162, 68 112 Z"
-          fill="#f7d2b8"
-          stroke="#0f172a"
-          strokeWidth="4.5"
-        />
-        {/* Front hair */}
-        <path
-          d="M64 110 C64 52, 176 52, 176 110 C162 84, 138 78, 120 86 C100 78, 78 84, 64 110 Z"
-          fill="#311042"
-          stroke="#0f172a"
-          strokeWidth="4"
-        />
-        {/* Small bindi */}
-        <circle cx="120" cy="99" r="4.5" fill="#e11d48" />
-        {/* Eyes */}
-        {awakeAtEnd ? (
+
+        {/* Rosy Cheeks for Rumky & Baby */}
+        {(isRumky || role === "baby") && (
           <>
-            <circle cx="96" cy="116" r="6.5" fill="#0f172a" />
-            <circle cx="98" cy="113" r="2.2" fill="#ffffff" />
-            <circle cx="144" cy="116" r="6.5" fill="#0f172a" />
-            <circle cx="146" cy="113" r="2.2" fill="#ffffff" />
+            <ellipse cx={-28} cy={8} rx={9} ry={5} fill="#FF8A80" opacity={0.55} />
+            <ellipse cx={28} cy={8} rx={9} ry={5} fill="#FF8A80" opacity={0.55} />
           </>
+        )}
+
+        {/* Mouth (Animated Talk / Smile / Surprised) */}
+        {emotion === "surprised" && isMukto ? (
+          <ellipse cx={2} cy={22} rx={9} ry={12} fill="#D32F2F" stroke="#212121" strokeWidth={2.5} />
         ) : (
-          <>
-            <path d="M84 116 Q96 124 108 116" fill="none" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-            <path d="M132 116 Q144 124 156 116" fill="none" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-          </>
+          <path
+            d={`M -12 18 Q 2 ${18 + mouthOpen} 16 18`}
+            fill={mouthOpen > 5 ? "#E57373" : "none"}
+            stroke="#212121"
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
         )}
-        {/* Gentle smile */}
-        <path d="M105 145 Q120 156 135 145" fill="none" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-      </svg>
-      <div
-        style={{
-          marginTop: 6,
-          backgroundColor: "#7e22ce",
-          color: "#ffffff",
-          padding: "7px 22px",
-          borderRadius: 999,
-          fontSize: 24,
-          fontWeight: 700,
-          border: "3px solid #0f172a",
-          boxShadow: "4px 4px 0px #0f172a",
-        }}
-      >
-        রুমকি
-      </div>
-    </div>
+      </g>
+    </g>
   );
 };
 
-export const B6StoryVideo: React.FC = () => {
+export const B6StoryVideo: React.FC<B6StoryVideoProps> = ({ story, audioSrc }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const [handle] = useState(() => delayRender("Loading story.json"));
-  const [storyData, setStoryData] = useState<StoryPayload>(FALLBACK_STORY);
 
-  useEffect(() => {
-    let active = true;
-    fetch(staticFile("story.json"))
-      .then((res) => {
-        if (!res.ok) throw new Error("story.json missing");
-        return res.json();
-      })
-      .then((data: StoryPayload) => {
-        if (active && data) setStoryData(data);
-        continueRender(handle);
-      })
-      .catch(() => {
-        if (active) setStoryData(FALLBACK_STORY);
-        continueRender(handle);
-      });
+  let runningStart = 0;
 
-    return () => {
-      active = false;
-    };
-  }, [handle]);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#111827", fontFamily: "sans-serif" }}>
+      {audioSrc ? <Audio src={audioSrc} /> : null}
 
-  const scenes: SceneItem[] =
-    Array.isArray(storyData?.scenes) && storyData.scenes.length > 0
-      ? storyData.scenes
-      : FALLBACK_STORY.scenes!;
+      {story.scenes.map((scene, idx) => {
+        const startFrame = runningStart;
+        const durationInFrames = Math.max(30, Math.round((scene.duration_sec || 10) * fps));
+        runningStart += durationInFrames;
 
-  const panX = interpolate(frame, [0, 1800], [0, -40]);
+        return (
+          <Sequence
+            key={scene.id ?? idx}
+            from={startFrame}
+            durationInFrames={durationInFrames}
+          >
+            <SceneRenderer scene={scene} durationInFrames={durationInFrames} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
 
-  let elapsedFrames = 0;
-  const timedScenes = scenes.map((sc) => {
-    const dur = Math.max(30, Math.round((sc.durationSec || 15) * fps));
-    const start = elapsedFrames;
-    elapsedFrames += dur;
-    return { ...sc, start, dur };
+const SceneRenderer: React.FC<{
+  scene: SceneItem;
+  durationInFrames: number;
+}> = ({ scene, durationInFrames }) => {
+  const sceneFrame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const enterProgress = spring({
+    frame: sceneFrame,
+    fps,
+    config: { damping: 20, stiffness: 90 },
   });
 
-  const activeScene =
-    timedScenes.find((s) => frame >= s.start && frame < s.start + s.dur) ||
-    timedScenes[timedScenes.length - 1];
+  const fadeIn = interpolate(sceneFrame, [0, 12], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const currentMood = activeScene?.mood || "funny";
+  const fadeOut = interpolate(
+    sceneFrame,
+    [durationInFrames - 12, durationInFrames],
+    [1, 0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }
+  );
+
+  const sceneOpacity = Math.min(fadeIn, fadeOut);
+
+  // Camera zoom, pan & shake
+  let camScale = 1.0 + interpolate(sceneFrame, [0, durationInFrames], [0, 0.06]);
+  let camX = 0;
+  let camY = 0;
+
+  if (scene.camera === "zoom_in") {
+    camScale = interpolate(sceneFrame, [0, durationInFrames], [1.0, 1.18]);
+  } else if (scene.camera === "pan_right") {
+    camX = interpolate(sceneFrame, [0, durationInFrames], [-90, 90]);
+  } else if (scene.camera === "follow_walk") {
+    camX = interpolate(sceneFrame, [0, durationInFrames], [-140, 140]);
+  } else if (scene.camera === "dramatic_shake") {
+    const shakeMag = sceneFrame < 45 ? Math.sin(sceneFrame * 1.4) * 14 : 0;
+    camX = shakeMag;
+    camY = Math.cos(sceneFrame * 1.7) * (shakeMag * 0.6);
+  }
+
+  // Character X positions with real movement across frames
+  const muktoX =
+    scene.mukto_action === "hug_pose"
+      ? interpolate(sceneFrame, [0, durationInFrames], [760, 860])
+      : interpolate(sceneFrame, [0, durationInFrames], [420, 1120]);
+
+  const rumkyX =
+    scene.rumky_action === "hug_pose"
+      ? interpolate(sceneFrame, [0, durationInFrames], [1220, 980])
+      : interpolate(sceneFrame, [0, durationInFrames], [1380, 1260]);
+
+  const babyX =
+    scene.baby_action === "hop_joy"
+      ? interpolate(sceneFrame, [0, durationInFrames], [940, 1080])
+      : interpolate(sceneFrame, [0, durationInFrames], [640, 1360]);
+
+  const groundY = 740;
 
   return (
     <AbsoluteFill
       style={{
-        background:
-          currentMood === "wholesome"
-            ? "linear-gradient(135deg, #fff1f2 0%, #fef3c7 55%, #fce7f3 100%)"
-            : "linear-gradient(135deg, #eff6ff 0%, #fef9c3 55%, #ffedd5 100%)",
-        fontFamily: "'Noto Sans Bengali', 'Noto Sans', sans-serif",
+        opacity: sceneOpacity,
         overflow: "hidden",
       }}
     >
-      <Audio src={staticFile("audio/narration.mp3")} />
-
-      {/* Warm afternoon room background */}
       <div
         style={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.16,
-          backgroundImage:
-            "radial-gradient(circle at 20% 20%, #f59e0b 0%, transparent 35%), repeating-linear-gradient(90deg, #0f172a 0px, #0f172a 2px, transparent 2px, transparent 64px)",
-          transform: `translateX(${panX}px)`,
-        }}
-      />
-
-      {/* Top Header */}
-      <div
-        style={{
-          position: "absolute",
-          top: 32,
-          left: 44,
-          right: 44,
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          backgroundColor: "#0f172a",
-          color: "#ffffff",
-          padding: "14px 28px",
-          borderRadius: 18,
-          border: "3px solid #f59e0b",
-          boxShadow: "6px 6px 0px rgba(15,23,42,0.25)",
+          width: "100%",
+          height: "100%",
+          transform: `scale(${camScale * (0.97 + 0.03 * enterProgress)}) translate(${camX}px, ${camY}px)`,
+          transformOrigin: "center center",
         }}
       >
-        <span style={{ fontSize: 30, fontWeight: 700 }}>
-          🎬 {storyData?.title || "বাবার সিক্রেট মিশন"}
-        </span>
-        <span style={{ fontSize: 22, color: "#fbbf24", fontWeight: 600 }}>
-          Mukto • Rumky • Baby
-        </span>
-      </div>
+        <BackgroundLayer
+          setting={scene.setting}
+          sceneFrame={sceneFrame}
+          cameraPanX={camX}
+        />
 
-      {/* Speech / Thought Bubble */}
-      {activeScene?.bubble && (
-        <div
-          style={{
-            position: "absolute",
-            top: 118,
-            left: "50%",
-            transform: "translateX(-50%)",
-            backgroundColor: "#ffffff",
-            color: "#0f172a",
-            padding: "12px 28px",
-            borderRadius: 24,
-            border: "3.5px solid #0f172a",
-            boxShadow: "5px 5px 0px #0f172a",
-            fontSize: 26,
-            fontWeight: 700,
-            zIndex: 10,
-          }}
+        <svg
+          width={1920}
+          height={1080}
+          viewBox="0 0 1920 1080"
+          style={{ position: "absolute", inset: 0 }}
         >
-          💬 {activeScene.bubble}
-        </div>
-      )}
+          {/* Floating Emotion Badges / Motion Effects */}
+          {scene.emotion === "dramatic" || scene.emotion === "surprised" ? (
+            <g transform={`translate(${muktoX + 55}, ${groundY - 260 + Math.sin(sceneFrame * 0.25) * 12})`}>
+              <text x={0} y={0} fontSize={68} fontWeight={900} fill="#E53935">
+                !
+              </text>
+            </g>
+          ) : null}
 
-      {/* Characters Stage */}
+          {scene.emotion === "warm" || scene.emotion === "loving" ? (
+            <g transform={`translate(${(muktoX + rumkyX) / 2}, ${groundY - 290 - (sceneFrame % 40) * 1.5})`}>
+              <text x={0} y={0} fontSize={44} fill="#E91E63">
+                ♥
+              </text>
+            </g>
+          ) : null}
+
+          {/* Rumky */}
+          <CharacterRig
+            role="rumky"
+            x={rumkyX}
+            y={groundY - 178}
+            scale={1.05}
+            action={scene.rumky_action}
+            emotion="warm"
+            sceneFrame={sceneFrame}
+            facing={scene.rumky_action === "hug_pose" ? -1 : 1}
+          />
+
+          {/* Mukto (27yo dad with glasses) */}
+          <CharacterRig
+            role="mukto"
+            x={muktoX}
+            y={groundY - 178}
+            scale={1.12}
+            action={scene.mukto_action}
+            emotion={scene.emotion}
+            sceneFrame={sceneFrame}
+            facing={1}
+          />
+
+          {/* Baby Girl (1.5yo toddler) */}
+          <CharacterRig
+            role="baby"
+            x={babyX}
+            y={groundY - 92}
+            scale={0.85}
+            action={scene.baby_action}
+            emotion={scene.emotion}
+            sceneFrame={sceneFrame}
+            facing={scene.baby_action === "waddle_run" ? 1 : -1}
+          />
+        </svg>
+      </div>
+
+      {/* Bangla Subtitle Bar */}
       <div
         style={{
           position: "absolute",
-          top: 190,
-          left: 40,
-          right: 40,
-          bottom: 195,
-          display: "flex",
-          justifyContent: "space-evenly",
-          alignItems: "flex-end",
+          bottom: 44,
+          left: "50%",
+          transform: "translateX(-50%)",
+          backgroundColor: "rgba(15, 23, 42, 0.84)",
+          color: "#FFFFFF",
+          padding: "16px 36px",
+          borderRadius: 18,
+          fontSize: 40,
+          fontWeight: 700,
+          lineHeight: 1.35,
+          maxWidth: "82%",
+          textAlign: "center",
+          border: "2px solid rgba(255, 255, 255, 0.18)",
         }}
       >
-        <MuktoCharacter mood={currentMood} frame={frame} />
-        <BabyGirlCharacter mood={currentMood} frame={frame} />
-        <RumkyCharacter mood={currentMood} frame={frame} />
+        {scene.subtitle_bn}
       </div>
-
-      {/* Bottom Bangla Subtitles */}
-      {timedScenes.map((scene, idx) => (
-        <Sequence key={idx} from={scene.start} durationInFrames={scene.dur}>
-          <div
-            style={{
-              position: "absolute",
-              bottom: 36,
-              left: 56,
-              right: 56,
-              backgroundColor: "rgba(15, 23, 42, 0.94)",
-              color: "#ffffff",
-              padding: "18px 30px",
-              borderRadius: 16,
-              border: "3px solid #fbbf24",
-              textAlign: "center",
-              fontSize: 30,
-              fontWeight: 600,
-              lineHeight: 1.4,
-            }}
-          >
-            {scene.caption || FALLBACK_STORY.scenes![0].caption}
-          </div>
-        </Sequence>
-      ))}
     </AbsoluteFill>
   );
 };
