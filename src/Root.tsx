@@ -108,6 +108,7 @@ export const RemotionRoot: React.FC = () => {
                   props: {
                     ...props,
                     story: loaded,
+                    audioSrc: staticFile("audio/narration.mp3"),
                   },
                 };
               }
@@ -118,7 +119,10 @@ export const RemotionRoot: React.FC = () => {
           return {
             durationInFrames: 1800,
             fps: 30,
-            props,
+            props: {
+              ...props,
+              audioSrc: staticFile("audio/narration.mp3"),
+            },
           };
         }}
       />
